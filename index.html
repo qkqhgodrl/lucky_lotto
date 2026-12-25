@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#005CE6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="행운의 로또">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231ea7fd'/%3E%3Cstop offset='100%25' stop-color='%23003a99'/%3E%3C/linearGradient%3E%3CradialGradient id='ball' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff380'/%3E%3Cstop offset='55%25' stop-color='%23ffb800'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='url(%23ball)' stroke='%23ffffff' stroke-width='6'/%3E%3Ccircle cx='90' cy='90' r='31' fill='%23ffffff'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='900' fill='%230b3b8c'%3E45%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231ea7fd'/%3E%3Cstop offset='100%25' stop-color='%23003a99'/%3E%3C/linearGradient%3E%3CradialGradient id='ball' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff380'/%3E%3Cstop offset='55%25' stop-color='%23ffb800'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='url(%23ball)' stroke='%23ffffff' stroke-width='6'/%3E%3Ccircle cx='90' cy='90' r='31' fill='%23ffffff'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='900' fill='%230b3b8c'%3E45%3C/text%3E%3C/svg%3E">
+    <title>행운의 로또 6/45 머신</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Base Styling */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-display {
+            font-family: 'Jua', sans-serif;
+        }
+
+        /* Tropical Sky & Ocean Background */
+        .tropical-bg {
+            background: linear-gradient(180deg, #1ea7fd 0%, #56ccf2 45%, #a1e3f9 60%, #0093e9 61%, #005bb5 100%);
+            position: relative;
+        }
+
+        /* Animated Sunburst Rays */
+        .sunburst {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            width: 220vmax;
+            height: 220vmax;
+            transform: translate(-50%, -50%);
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(255, 255, 255, 0.11) 0deg 15deg,
+                transparent 15deg 30deg
+            );
+            animation: spinSlow 60s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes spinSlow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Floating Coins / Stars Decoration */
+        .float-item {
+            position: fixed;
+            animation: floatY 4.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(10deg); }
+        }
+
+        /* Game Title Text Stroke */
+        .title-stroke {
+            color: #FFE600;
+            text-shadow: 
+                -3px -3px 0 #0B3B8C,  
+                 3px -3px 0 #0B3B8C,
+                -3px  3px 0 #0B3B8C,
+                 3px  3px 0 #0B3B8C,
+                 0px  6px 0 #062152,
+                 0px 10px 15px rgba(0,0,0,0.35);
+            letter-spacing: 1px;
+        }
+        .subtitle-stroke {
+            color: #FFFFFF;
+            text-shadow: 
+                -2px -2px 0 #0B3B8C,  
+                 2px -2px 0 #0B3B8C,
+                -2px  2px 0 #0B3B8C,
+                 2px  2px 0 #0B3B8C,
+                 0px  4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Glossy 3D Gold Button */
+        .btn-gold {
+            background: linear-gradient(180deg, #FFE44D 0%, #FFB800 55%, #E69500 100%);
+            border: 4px solid #0B3B8C;
+            box-shadow: 
+                inset 0 4px 0 rgba(255, 255, 255, 0.72),
+                inset 0 -4px 0 rgba(180, 100, 0, 0.5),
+                0 6px 0 #062152,
+                0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.12s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 
+                inset 0 4px 0 rgba(255, 255, 255, 0.72),
+                inset 0 -4px 0 rgba(180, 100, 0, 0.5),
+                0 8px 0 #062152,
+                0 14px 24px rgba(0,0,0,0.35);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 
+                inset 0 4px 0 rgba(255, 255, 255, 0.7),
+                0 2px 0 #062152,
+                0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-gold:disabled {
+            filter: grayscale(0.45) brightness(0.85);
+            cursor: not-allowed;
+        }
+
+        /* Glossy 3D Blue Button */
+        .btn-blue {
+            background: linear-gradient(180deg, #4DC3FF 0%, #0088FF 60%, #005CE6 100%);
+            border: 3px solid #0B3B8C;
+            box-shadow: 
+                inset 0 3px 0 rgba(255, 255, 255, 0.55),
+                0 4px 0 #062152,
+                0 6px 12px rgba(0,0,0,0.25);
+            transition: all 0.15s ease;
+        }
+        .btn-blue:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+        .btn-blue:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #062152;
+        }
+        .btn-blue:disabled {
+            filter: grayscale(0.5);
+            cursor: not-allowed;
+        }
+
+        /* Active Mode Tab */
+        .tab-active {
+            background: linear-gradient(180deg, #FFE44D 0%, #FFB800 100%);
+            color: #0B3B8C;
+            border: 3px solid #0B3B8C;
+            box-shadow: inset 0 3px 0 rgba(255,255,255,0.75), 0 4px 0 #062152;
+        }
+        .tab-inactive {
+            background: rgba(11, 59, 140, 0.55);
+            color: #E0F2FE;
+            border: 3px solid rgba(255,255,255,0.28);
+        }
+        .tab-inactive:hover {
+            background: rgba(11, 59, 140, 0.8);
+        }
+
+        /* Pop-in Ball Animation */
+        @keyframes popBall {
+            0% { transform: scale(0.2) translateY(90px); opacity: 0; }
+            60% { transform: scale(1.14) translateY(-10px); opacity: 1; }
+            80% { transform: scale(0.95) translateY(4px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop-ball {
+            animation: popBall 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Slot bounce when filled */
+        @keyframes slotBounce {
+            0% { transform: scale(0.4); opacity: 0.4; }
+            55% { transform: scale(1.18); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-slot-bounce {
+            animation: slotBounce 0.32s ease-out forwards;
+        }
+
+        /* Glossy 3D Lotto Ball Inner Style for HTML Slots & Modal */
+        .ball-gloss {
+            position: relative;
+            box-shadow: inset -4px -7px 12px rgba(0,0,0,0.42), inset 4px 4px 9px rgba(255,255,255,0.68), 0 5px 10px rgba(0,0,0,0.35);
+        }
+        .ball-gloss::after {
+            content: '';
+            position: absolute;
+            top: 11%;
+            left: 17%;
+            width: 34%;
+            height: 21%;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
+            transform: rotate(-30deg);
+            pointer-events: none;
+        }
+
+        /* Smooth row fade in for 5-game board */
+        @keyframes rowSlideIn {
+            0% { transform: translateY(10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-row-in {
+            animation: rowSlideIn 0.28s ease-out forwards;
+        }
+
+        /* Custom Scrollbar for Settings Modal */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(6, 33, 82, 0.4);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(77, 195, 255, 0.65);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 228, 77, 0.85);
+        }
+
+        /* 1~45 Mini Number Grid Buttons */
+        .num-chip {
+            transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        .num-chip:hover {
+            transform: scale(1.08);
+        }
+        .num-chip-normal {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            color: #F0F9FF;
+        }
+        .num-chip-fixed {
+            background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+            border: 2px solid #FFE44D;
+            color: #FFFFFF;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+        }
+        .num-chip-excluded {
+            background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+            border: 2px solid #FECDD3;
+            color: #FFFFFF;
+            text-decoration: line-through;
+            opacity: 0.9;
+        }
+
+        /* Range Focus Chip */
+        .range-chip-active {
+            background: linear-gradient(180deg, #FFE44D 0%, #F59E0B 100%);
+            border: 2px solid #FFFFFF;
+            color: #0B3B8C;
+            box-shadow: 0 0 10px rgba(255, 212, 0, 0.55);
+        }
+        .range-chip-inactive {
+            background: rgba(6, 33, 82, 0.6);
+            border: 1.5px solid rgba(77, 195, 255, 0.35);
+            color: #BAE6FD;
+        }
+    </style>
+</head>
+<body class="tropical-bg min-h-screen w-full max-w-full overflow-x-hidden flex flex-col items-center justify-between text-white">
+
+    <!-- Animated Sunburst -->
+    <div class="sunburst"></div>
+
+    <!-- Decorative Clouds -->
+    <div class="fixed top-6 left-4 opacity-80 pointer-events-none z-0 w-28 sm:w-40">
+        <svg viewBox="0 0 120 60" fill="white">
+            <path d="M25,50 h70 a20,20 0 0,0 0,-40 a25,25 0 0,0 -45,-5 a20,20 0 0,0 -25,45 z"/>
+        </svg>
+    </div>
+    <div class="fixed top-14 right-4 opacity-75 pointer-events-none z-0 w-24 sm:w-36">
+        <svg viewBox="0 0 120 60" fill="white">
+            <path d="M25,50 h70 a20,20 0 0,0 0,-40 a25,25 0 0,0 -45,-5 a20,20 0 0,0 -25,45 z"/>
+        </svg>
+    </div>
+
+    <!-- Floating Coins & Stars -->
+    <div class="float-item top-24 left-[5%] text-3xl sm:text-4xl" style="animation-delay: 0s;">🪙</div>
+    <div class="float-item top-32 right-[6%] text-2xl sm:text-4xl" style="animation-delay: 1.2s;">⭐</div>
+    <div class="float-item bottom-36 left-[5%] text-3xl sm:text-4xl" style="animation-delay: 2s;">✨</div>
+    <div class="float-item bottom-28 right-[6%] text-3xl sm:text-4xl" style="animation-delay: 0.7s;">🪙</div>
+
+    <!-- Fullscreen Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Main App Container -->
+    <div class="relative z-10 w-full max-w-xl mx-auto px-2.5 sm:px-5 py-4 flex flex-col items-center min-h-screen justify-between overflow-x-hidden">
+        
+        <!-- Top Header & Mode Switch -->
+        <header class="w-full flex flex-col items-center gap-2 min-w-0">
+            <div class="w-full flex flex-wrap justify-between items-center px-0.5 gap-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0 ml-auto">
+                    <button id="openSettingsBtn" onclick="openSettingsModal()" class="text-[11px] sm:text-sm font-bold bg-gradient-to-b from-[#FFE44D] to-[#F59E0B] hover:brightness-105 text-[#0B3B8C] px-2.5 sm:px-3 py-1 rounded-full border-2 border-[#0B3B8C] flex items-center gap-1 transition shadow whitespace-nowrap">
+                        <span>⚙️</span> <span>전략/통계 설정</span>
+                    </button>
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="text-[11px] sm:text-sm font-bold bg-[#0B3B8C]/75 hover:bg-[#0B3B8C] px-2.5 sm:px-3 py-1 rounded-full border border-white/30 backdrop-blur-sm flex items-center gap-1 transition shadow whitespace-nowrap">
+                        <span id="soundIcon">🔊</span> <span id="soundText" class="hidden sm:inline">소리 ON</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Strategy Summary Badges -->
+            <div id="activeSummaryBar" class="w-full flex flex-wrap items-center justify-center gap-1.5 px-0.5 min-w-0">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Latest Winning Numbers Banner (with Bonus) -->
+            <div id="latestWinningBanner" class="w-full max-w-[440px] bg-[#062152]/80 border-2 border-[#FFE44D]/75 rounded-2xl px-2.5 sm:px-3 py-2 shadow-lg backdrop-blur-sm flex flex-col items-center justify-center gap-1.5">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-[#FFE44D]" id="latestRoundLabel">1255회 당첨</span>
+                    <span class="text-[10px] text-sky-200/80">(보너스 포함)</span>
+                </div>
+                <div id="latestWinningBalls" class="flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- 1-Game / 5-Game Mode Toggle -->
+            <div class="flex w-full max-w-sm bg-[#062152]/65 p-1.5 rounded-2xl border-2 border-white/25 backdrop-blur-sm mt-1 gap-1.5 shadow-lg">
+                <button id="tabSingle" onclick="switchMode('single')" class="flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-active transition flex items-center justify-center gap-1.5">
+                    🎱 1게임 추첨
+                </button>
+                <button id="tabMulti" onclick="switchMode('multi')" class="flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-inactive transition flex items-center justify-center gap-1.5">
+                    🎰 5게임 추첨
+                </button>
+            </div>
+        </header>
+
+        <!-- Center 3D Lottery Machine Dome Area -->
+        <main class="relative w-full flex flex-col items-center my-1 flex-1 justify-center">
+            <!-- 3D Dome Canvas Container -->
+            <div id="machineWrapper" class="relative w-full max-w-[340px] sm:max-w-[390px] aspect-[1/1.05] flex items-center justify-center">
+                <canvas id="machineCanvas" class="w-full h-full"></canvas>
+                
+                <!-- Machine Label Plaque -->
+                <div class="absolute bottom-[5.5%] left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#0088FF] via-[#005CE6] to-[#003A99] border-[3px] border-[#FFD700] px-5 py-0.5 rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.45)] flex items-center gap-2 whitespace-nowrap z-10">
+                    <span class="text-[#FFE44D] text-xs">★</span>
+                    <span id="machinePlaqueText" class="font-display text-white text-sm sm:text-base tracking-wide drop-shadow">LOTTO 6/45</span>
+                    <span class="text-[#FFE44D] text-xs">★</span>
+                </div>
+            </div>
+
+            <!-- 1-Game Mode: 6 Number Slots Bar -->
+            <div id="singleSlotsContainer" class="w-full max-w-[400px] bg-gradient-to-b from-[#0055AA]/95 to-[#002B66]/95 border-4 border-[#4DC3FF] rounded-3xl p-3 shadow-2xl mt-1 z-20">
+                <div class="flex items-center justify-between px-1 mb-2">
+                    <span class="text-xs font-bold text-sky-200 tracking-wider">GAME A · 1게임 번호</span>
+                    <span id="singleStatusBadge" class="text-[11px] font-bold bg-[#0B3B8C] text-yellow-300 px-2 py-0.5 rounded-full border border-yellow-300/40">대기 중</span>
+                </div>
+                <div id="lottoSlots" class="grid grid-cols-6 gap-2">
+                    <!-- 6 Slots injected by JS -->
+                </div>
+            </div>
+
+            <!-- 5-Game Mode: A~E Result Board -->
+            <div id="multiBoardContainer" class="hidden w-full max-w-[440px] bg-gradient-to-b from-[#0055AA]/95 to-[#00265C]/95 border-4 border-[#4DC3FF] rounded-3xl p-3 sm:p-4 shadow-2xl mt-1 z-20">
+                <div class="flex items-center justify-between px-1 mb-2.5">
+                    <span class="text-xs sm:text-sm font-bold text-sky-100">🎲 5게임 연속 추첨 결과 (A ~ E)</span>
+                    <span id="multiProgressBadge" class="text-[11px] font-bold bg-[#0B3B8C] text-yellow-300 px-2.5 py-0.5 rounded-full border border-yellow-300/40">0 / 5 게임</span>
+                </div>
+                <div id="multiGamesList" class="flex flex-col gap-2">
+                    <!-- A ~ E rows injected by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Action Buttons -->
+        <footer class="w-full max-w-[420px] pb-2 pt-3 flex items-center gap-2 sm:gap-2.5 z-20 min-w-0">
+            <button id="resetBtn" onclick="handleReset()" class="btn-blue px-3.5 sm:px-5 py-3.5 sm:py-4 rounded-2xl font-display text-white text-base sm:text-xl whitespace-nowrap shrink-0">
+                초기화
+            </button>
+            <button id="actionBtn" onclick="handleStartDraw()" class="btn-gold flex-1 min-w-0 px-3 py-3.5 sm:py-4 rounded-2xl font-display text-[#0B3B8C] text-xl sm:text-3xl flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <span id="actionIcon">▶</span>
+                <span id="actionText" class="truncate">추첨 시작</span>
+            </button>
+        </footer>
+        <div id="statusToast" class="text-xs sm:text-sm font-bold text-yellow-200 min-h-[1.25rem] text-center drop-shadow pb-1"></div>
+    </div>
+
+    <!-- Drawn Ball Zoom-In Popup Overlay (Single Mode) -->
+    <div id="ballPopupOverlay" class="fixed inset-0 pointer-events-none z-40 hidden flex-col items-center justify-center bg-black/25 backdrop-blur-[2px]">
+        <div id="ballPopupContent" class="flex flex-col items-center">
+            <div id="popupOrderText" class="font-display title-stroke text-3xl sm:text-4xl mb-3">하나!</div>
+            <div id="popupBall" class="w-36 h-36 sm:w-44 sm:h-44 rounded-full ball-gloss flex items-center justify-center border-4 border-white/60">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-full flex items-center justify-center shadow-inner">
+                    <span id="popupBallNum" class="font-display text-5xl sm:text-6xl text-slate-900">7</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Result Modal (Single Mode Complete) -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-gradient-to-b from-[#1EA7FD] to-[#005CE6] border-4 border-[#FFD700] rounded-3xl p-6 w-full max-w-sm shadow-2xl flex flex-col items-center text-center animate-pop-ball relative">
+            <div class="font-display subtitle-stroke text-xl mb-1">오늘의 행운 번호</div>
+            <h2 class="font-display title-stroke text-3xl sm:text-4xl mb-4">여섯 개 완성!</h2>
+            
+            <div id="modalVisual" class="w-full flex items-center justify-center py-4 px-2 mb-5 bg-white/15 rounded-2xl border-2 border-white/25">
+                <!-- Dynamic 6 balls -->
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button onclick="closeResultModal()" class="flex-1 btn-blue text-white font-display text-xl py-3 rounded-xl">
+                    닫기
+                </button>
+                <button onclick="closeResultModal(); handleStartDraw();" class="flex-1 btn-gold text-[#0B3B8C] font-display text-xl py-3 rounded-xl">
+                    다시 추첨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategy & Statistics Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5">
+        <div class="bg-gradient-to-b from-[#0A4DA2] to-[#052659] border-4 border-[#4DC3FF] rounded-3xl w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden text-white">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-3.5 bg-[#062152]/80 border-b-2 border-[#4DC3FF]/40">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">⚙️</span>
+                    <h2 class="font-display text-xl sm:text-2xl text-[#FFE44D] tracking-wide">전략 · 통계 · 구간 집중 설정</h2>
+                </div>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold text-lg transition" aria-label="닫기">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-3.5 sm:p-5 overflow-y-auto overflow-x-hidden custom-scroll flex flex-col gap-3.5 min-w-0">
+                
+                <!-- Section 1: Draw Strategy Mode -->
+                <section class="bg-[#062152]/65 rounded-2xl p-3.5 border border-sky-300/25 min-w-0">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-base sm:text-lg text-sky-200">1. 추첨 전략 (가중치 모드)</h3>
+                        <span class="text-[11px] text-sky-300/80">데이터 없을 시 균등 랜덤 적용</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="strategyMode" value="uniform" class="peer sr-only" onchange="setStrategyMode('uniform')">
+                            <div class="p-2.5 rounded-xl border-2 border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#0284C7]/60 transition text-center">
+                                <div class="font-display text-base text-white">🎲 균등</div>
+                                <div class="text-[11px] text-sky-200/85">완전 동일 확률</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="strategyMode" value="hot" class="peer sr-only" onchange="setStrategyMode('hot')">
+                            <div class="p-2.5 rounded-xl border-2 border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#0284C7]/60 transition text-center">
+                                <div class="font-display text-base text-white">🔥 다출수 집중</div>
+                                <div class="text-[11px] text-sky-200/85">자주 나온 번호 우대</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="strategyMode" value="balanced" class="peer sr-only" onchange="setStrategyMode('balanced')">
+                            <div class="p-2.5 rounded-xl border-2 border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#0284C7]/60 transition text-center">
+                                <div class="font-display text-base text-white">⚖️ 균형형</div>
+                                <div class="text-[11px] text-sky-200/85">다출수 + 미출수 혼합</div>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Section 2: Range Focus Settings -->
+                <section class="bg-[#062152]/65 rounded-2xl p-3.5 border border-sky-300/25 min-w-0">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-base sm:text-lg text-sky-200">2. 특정 구간 집중 설정</h3>
+                        <button onclick="clearFocusedRanges()" class="text-[11px] text-sky-300 hover:text-yellow-300 underline">구간 해제</button>
+                    </div>
+                    <p class="text-[11px] text-sky-200/80 mb-2.5">복수 선택 가능 · 선택된 구간의 공은 3D 유리 돔 안에서 <span class="text-[#FFE44D] font-bold">황금 테두리</span>로 표시됩니다.</p>
+                    <div id="rangeChipsContainer" class="flex flex-wrap gap-2 mb-3">
+                        <button type="button" data-range="1-10" onclick="toggleRange('1-10')" class="range-chip-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">1~10</button>
+                        <button type="button" data-range="11-20" onclick="toggleRange('11-20')" class="range-chip-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">11~20</button>
+                        <button type="button" data-range="21-30" onclick="toggleRange('21-30')" class="range-chip-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">21~30</button>
+                        <button type="button" data-range="31-40" onclick="toggleRange('31-40')" class="range-chip-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">31~40</button>
+                        <button type="button" data-range="41-45" onclick="toggleRange('41-45')" class="range-chip-inactive px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">41~45</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-sky-200 font-bold mr-1">집중 강도:</span>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="rangeIntensity" value="1.8" class="peer sr-only" onchange="setRangeIntensity(1.8)">
+                            <span class="inline-block px-2.5 py-1 rounded-lg border border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#F59E0B] peer-checked:text-[#0B3B8C] font-bold transition">보통 (1.8x)</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="rangeIntensity" value="3.5" class="peer sr-only" onchange="setRangeIntensity(3.5)">
+                            <span class="inline-block px-2.5 py-1 rounded-lg border border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#F59E0B] peer-checked:text-[#0B3B8C] font-bold transition">집중 (3.5x)</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="rangeIntensity" value="7" class="peer sr-only" onchange="setRangeIntensity(7)">
+                            <span class="inline-block px-2.5 py-1 rounded-lg border border-sky-300/30 bg-[#0A2C6B]/60 peer-checked:border-[#FFE44D] peer-checked:bg-[#F59E0B] peer-checked:text-[#0B3B8C] font-bold transition">초집중 (7x)</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Section 3: Fixed / Excluded & Carry-over -->
+                <section id="fixedExcludedSection" class="bg-[#062152]/65 rounded-2xl p-3.5 border border-sky-300/25 scroll-mt-4 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-display text-base sm:text-lg text-sky-200">3. 고정수 · 제외수 · 이월수</h3>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="clearExcludedOnly()" class="text-[11px] font-bold text-rose-300 hover:text-rose-200 underline">제외수 전체 해제</button>
+                            <button type="button" onclick="clearFixedAndExcluded()" class="text-[11px] text-sky-300 hover:text-yellow-300 underline">고정/제외 초기화</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Exclude Text Input -->
+                    <div class="bg-[#0A2C6B]/65 p-2.5 rounded-xl border border-rose-300/35 mb-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-rose-200">🚫 제외수 빠른 입력 (쉼표·공백 구분)</span>
+                            <span class="text-[10px] text-rose-200/80">예: 1, 5, 12 23</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <input id="quickExcludeInput" type="text" placeholder="제외할 번호 입력 (예: 1, 5, 12 23)" onkeydown="if(event.key==='Enter') applyQuickExclude()" class="flex-1 min-w-0 bg-[#062152] border border-rose-300/45 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-rose-300">
+                            <button type="button" onclick="applyQuickExclude()" class="px-3 py-1.5 bg-gradient-to-b from-rose-400 to-rose-600 hover:brightness-110 text-white font-bold text-xs rounded-lg border border-rose-200/60 whitespace-nowrap shadow">제외 적용</button>
+                        </div>
+                        <div id="quickExcludeFeedback" class="text-[11px] font-bold text-amber-300 min-h-[1rem] mt-1"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-200/85 mb-2.5">
+                        <span>클릭 순환: 일반 → <span class="text-sky-300 font-bold">고정수(파랑, 최대 5개)</span> → <span class="text-rose-300 font-bold">제외수(빨강)</span></span>
+                        <span id="fixedExcludedCount" class="font-bold text-[#FFE44D]">고정 0 · 제외 0</span>
+                    </div>
+                    <div id="miniNumberGrid" class="grid grid-cols-5 sm:grid-cols-9 gap-1.5 mb-3">
+                        <!-- 1~45 buttons injected by JS -->
+                    </div>
+                    <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer bg-[#0A2C6B]/60 px-3 py-2 rounded-xl border border-sky-300/25">
+                        <input id="carryOverCheckbox" type="checkbox" onchange="toggleCarryOver(this.checked)" class="w-4 h-4 accent-[#FFE44D]">
+                        <span>직전 회차(최상단 데이터) <strong>이월수 1~2개 포함</strong></span>
+                    </label>
+                </section>
+
+                <!-- Section 4: Winning Numbers Data Management -->
+                <section class="bg-[#062152]/65 rounded-2xl p-3.5 border border-sky-300/25 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h3 class="font-display text-base sm:text-lg text-sky-200">4. 당첨번호 데이터 관리 <span class="text-xs font-normal text-sky-300" id="historyCountBadge">(0회차)</span></h3>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="autoUpdateBtn" onclick="fetchLatestWinningNumbers()" class="text-[11px] font-bold bg-emerald-500/85 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg transition">🔄 자동 업데이트</button>
+                            <button type="button" onclick="downloadSampleCsv()" class="text-[11px] font-bold bg-indigo-500/85 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg transition">⬇ 샘플 CSV</button>
+                            <button type="button" onclick="fillSampleData()" class="text-[11px] font-bold bg-sky-500/80 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg transition">샘플 20회차 채우기</button>
+                            <button type="button" onclick="clearAllHistory()" class="text-[11px] font-bold bg-rose-500/75 hover:bg-rose-500 text-white px-2.5 py-1 rounded-lg transition">전체 삭제</button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-sky-300/85 mb-2">
+                        ※ 브라우저 보안(CORS) 정책으로 외부 사이트 직접 조회가 차단될 수 있습니다. 실패 시 <strong>샘플 CSV 다운로드</strong> 또는 <strong>CSV 업로드</strong>를 사용해 주세요.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 min-w-0">
+                        <div class="bg-[#0A2C6B]/60 p-2.5 rounded-xl border border-sky-300/25 flex flex-col gap-1.5 min-w-0">
+                            <span class="text-xs font-bold text-sky-200">CSV 파일 업로드</span>
+                            <input id="csvFileInput" type="file" accept=".csv,.txt" onchange="handleCsvUpload(event)" class="w-full max-w-full text-[11px] text-sky-100 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#FFE44D] file:text-[#0B3B8C] hover:file:brightness-105 cursor-pointer">
+                            <span class="text-[10px] text-sky-300/80">형식: 회차,번호1~6 또는 번호1~6</span>
+                        </div>
+                        <div class="bg-[#0A2C6B]/60 p-2.5 rounded-xl border border-sky-300/25 flex flex-col gap-1.5 min-w-0">
+                            <span class="text-xs font-bold text-sky-200">최근 회차 직접 입력 (6개 숫자)</span>
+                            <div class="flex gap-1.5">
+                                <input id="directDrawInput" type="text" placeholder="예: 3, 11, 19, 25, 33, 42" class="flex-1 min-w-0 bg-[#062152] border border-sky-300/40 rounded-lg px-2 py-1 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-[#FFE44D]">
+                                <button onclick="addDirectDraw()" class="px-2.5 py-1 bg-[#FFE44D] hover:brightness-105 text-[#0B3B8C] font-bold text-xs rounded-lg whitespace-nowrap shrink-0">추가</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="settingsFeedback" class="text-[11px] font-bold text-[#FFE44D] min-h-[1rem] mb-2"></div>
+
+                    <!-- Hot Top 10 & Recent Cold -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                        <div class="bg-[#0A2C6B]/60 p-2.5 rounded-xl border border-sky-300/25">
+                            <div class="text-xs font-bold text-amber-300 mb-1.5">🔥 다출수 TOP 10</div>
+                            <div id="hotNumbersList" class="flex flex-wrap gap-1.5 text-[11px] text-sky-300/70">데이터가 없습니다.</div>
+                        </div>
+                        <div class="bg-[#0A2C6B]/60 p-2.5 rounded-xl border border-sky-300/25">
+                            <div class="text-xs font-bold text-cyan-300 mb-1.5">❄️ 최근 미출수</div>
+                            <div id="coldNumbersList" class="flex flex-wrap gap-1.5 text-[11px] text-sky-300/70">데이터가 없습니다.</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Input History List -->
+                    <div class="bg-[#0A2C6B]/50 p-2.5 rounded-xl border border-sky-300/25 max-h-36 overflow-y-auto custom-scroll">
+                        <div class="text-[11px] font-bold text-sky-200 mb-1.5">저장된 당첨번호 목록 (최상단이 직전 회차 · +보너스)</div>
+                        <div id="historyListContainer" class="flex flex-col gap-1 text-xs text-sky-200/80">
+                            등록된 회차가 없습니다.
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 bg-[#062152]/80 border-t-2 border-[#4DC3FF]/40 flex justify-end">
+                <button onclick="closeSettingsModal()" class="btn-gold px-6 py-2 rounded-xl font-display text-[#0B3B8C] text-lg">
+                    설정 적용 완료
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. AUDIO ENGINE (Web Audio API - No external files)
+           ========================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = soundEnabled ? '소리 ON' : '소리 OFF';
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.11) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playPopSound(pitchBoost = 1) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300 * pitchBoost, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(860 * pitchBoost, audioCtx.currentTime + 0.11);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.17);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.17);
+            } catch (e) {}
+        }
+
+        function playMixTick() {
+            const freqs = [220, 280, 340, 410];
+            playTone(freqs[Math.floor(Math.random() * freqs.length)], 'sine', 0.045, 0.04);
+        }
+
+        function playFanfare() {
+            if (!soundEnabled || !audioCtx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+            notes.forEach((n, i) => {
+                setTimeout(() => playTone(n, 'triangle', 0.36, 0.15), i * 105);
+            });
+        }
+
+        /* =========================================================
+           2. STATE & STANDARD KOREAN LOTTO COLORS
+           ========================================================= */
+        let drawMode = 'single'; // 'single' (1게임) | 'multi' (5게임)
+        let isDrawing = false;
+        let isMixingFast = false;
+        let drawnSingleNumbers = [];
+        let drawnMultiGames = []; // Array of arrays: [ [n1..n6], ... ]
+        // Winning History: array of { round?: string|number, numbers: number[], bonus?: number }
+        let drawHistory = [];
+
+        const DEFAULT_WINNING_HISTORY = [
+            { round: '1255회', numbers: [4, 14, 16, 23, 31, 45], bonus: 27 },
+            { round: '1254회', numbers: [24, 33, 36, 39, 41, 43], bonus: 23 },
+            { round: '1253회', numbers: [6, 12, 16, 20, 32, 41], bonus: 18 }
+        ];
+
+        // Strategy & Filter Settings
+        let settings = {
+            strategyMode: 'uniform', // 'uniform' | 'hot' | 'balanced'
+            fixedNumbers: [],        // max 5
+            excludedNumbers: [],
+            carryOver: false,
+            focusedRanges: [],       // e.g. ['1-10', '21-30']
+            rangeIntensity: 1.8      // 1.8 | 3.5 | 7
+        };
+
+        const RANGE_MAP = {
+            '1-10': [1, 10],
+            '11-20': [11, 20],
+            '21-30': [21, 30],
+            '31-40': [31, 40],
+            '41-45': [41, 45]
+        };
+
+        const STORAGE_HISTORY_KEY = 'lucky_lotto_history_v1';
+        const STORAGE_SETTINGS_KEY = 'lucky_lotto_settings_v1';
+
+        const LOTTO_COLORS = [
+            { min: 1, max: 10, main: '#F59E0B', light: '#FDE047', dark: '#B45309', text: '#0F172A' },
+            { min: 11, max: 20, main: '#2563EB', light: '#60A5FA', dark: '#1E3A8A', text: '#FFFFFF' },
+            { min: 21, max: 30, main: '#E11D48', light: '#FB7185', dark: '#881337', text: '#FFFFFF' },
+            { min: 31, max: 40, main: '#64748B', light: '#CBD5E1', dark: '#334155', text: '#FFFFFF' },
+            { min: 41, max: 45, main: '#16A34A', light: '#4ADE80', dark: '#14532D', text: '#FFFFFF' }
+        ];
+
+        function getLottoColor(num) {
+            return LOTTO_COLORS.find(c => num >= c.min && num <= c.max) || LOTTO_COLORS[0];
+        }
+
+        function isNumberInFocusedRanges(num) {
+            return settings.focusedRanges.some(key => {
+                const range = RANGE_MAP[key];
+                return range && num >= range[0] && num <= range[1];
+            });
+        }
+
+        function saveHistoryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(drawHistory));
+            } catch (e) {}
+        }
+
+        function saveSettingsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+            } catch (e) {}
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const rawHist = localStorage.getItem(STORAGE_HISTORY_KEY);
+                if (rawHist) {
+                    const parsed = JSON.parse(rawHist);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        drawHistory = parsed;
+                    } else {
+                        drawHistory = DEFAULT_WINNING_HISTORY.map(item => ({ ...item, numbers: [...item.numbers] }));
+                    }
+                } else {
+                    drawHistory = DEFAULT_WINNING_HISTORY.map(item => ({ ...item, numbers: [...item.numbers] }));
+                }
+                const rawSet = localStorage.getItem(STORAGE_SETTINGS_KEY);
+                if (rawSet) {
+                    const parsed = JSON.parse(rawSet);
+                    settings = { ...settings, ...parsed };
+                }
+            } catch (e) {
+                drawHistory = DEFAULT_WINNING_HISTORY.map(item => ({ ...item, numbers: [...item.numbers] }));
+            }
+        }
+
+        function triggerChuteBall(num) {
+            const c = getLottoColor(num);
+            chuteBall = {
+                label: String(num),
+                color: c.main,
+                dark: c.dark,
+                light: c.light,
+                progress: 0 // 0 -> 1 animation
+            };
+        }
+
+        /* =========================================================
+           3. 3D DOME CANVAS & PHYSICS ENGINE
+           ========================================================= */
+        const canvas = document.getElementById('machineCanvas');
+        const ctx = canvas.getContext('2d');
+        const dome = { cx: 180, cy: 180, r: 140 };
+        let balls = [];
+        let chuteBall = null;
+
+        function resizeMachineCanvas() {
+            const wrapper = document.getElementById('machineWrapper');
+            if (!wrapper || !canvas) return;
+            const rect = wrapper.getBoundingClientRect();
+            const width = Math.max(220, Math.floor(rect.width || 340));
+            const height = Math.max(230, Math.floor(rect.height || 357));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            dome.cx = width * 0.5;
+            dome.cy = height * 0.44;
+            dome.r = Math.min(width, height) * 0.37;
+        }
+
+        function createAll45Balls(excludedIds = []) {
+            const excludedSet = new Set(excludedIds);
+            const ballRadius = Math.max(9, Math.min(15, dome.r * 0.095));
+            balls = [];
+
+            for (let n = 1; n <= 45; n++) {
+                if (excludedSet.has(n)) continue;
+                const c = getLottoColor(n);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.sqrt(Math.random()) * (dome.r - ballRadius - 14);
+                balls.push({
+                    id: n,
+                    label: String(n),
+                    color: c.main,
+                    light: c.light,
+                    dark: c.dark,
+                    x: dome.cx + Math.cos(angle) * dist,
+                    y: dome.cy + Math.sin(angle) * dist,
+                    z: Math.random() * 2 - 1,
+                    vx: (Math.random() - 0.5) * 3.2,
+                    vy: (Math.random() - 0.5) * 3.2,
+                    vz: (Math.random() - 0.5) * 0.04,
+                    baseRadius: ballRadius
+                });
+            }
+        }
+
+        function updatePhysics() {
+            const gravity = isMixingFast ? 0.07 : 0.24;
+            const airBlowStrength = isMixingFast ? 1.55 : 0.3;
+
+            for (let i = 0; i < balls.length; i++) {
+                const b = balls[i];
+
+                // Gravity
+                b.vy += gravity;
+
+                // Air blower from bottom center
+                const dxBottom = b.x - dome.cx;
+                const dyBottom = b.y - (dome.cy + dome.r * 0.8);
+                if (Math.abs(dxBottom) < dome.r * 0.82 && dyBottom > -dome.r * 1.45) {
+                    if (isMixingFast || Math.random() < 0.14) {
+                        b.vy -= airBlowStrength * (0.6 + Math.random() * 0.85);
+                        b.vx += (Math.random() - 0.5) * (isMixingFast ? 3.2 : 0.85);
+                        b.vz += (Math.random() - 0.5) * (isMixingFast ? 0.08 : 0.015);
+                    }
+                }
+
+                // Velocity cap
+                const maxSpeed = isMixingFast ? 14.5 : 5.5;
+                const speed = Math.hypot(b.vx, b.vy);
+                if (speed > maxSpeed) {
+                    b.vx = (b.vx / speed) * maxSpeed;
+                    b.vy = (b.vy / speed) * maxSpeed;
+                }
+                b.vz = Math.max(-0.07, Math.min(0.07, b.vz));
+
+                b.x += b.vx;
+                b.y += b.vy;
+                b.z += b.vz;
+
+                // Bounce Z inside dome [-1, 1]
+                if (b.z > 1) {
+                    b.z = 1;
+                    b.vz *= -0.8;
+                } else if (b.z < -1) {
+                    b.z = -1;
+                    b.vz *= -0.8;
+                }
+
+                // Perspective scale shrinks usable radius near the curved back wall
+                const depthScale = 0.82 + (b.z + 1) * 0.16; // 0.82 ~ 1.14
+                const effectiveRadius = b.baseRadius * depthScale;
+
+                // Spherical dome boundary constraint in XY (tighter near back/front)
+                const zFactor = Math.sqrt(Math.max(0.25, 1 - b.z * b.z * 0.35));
+                const maxDist = dome.r * zFactor - effectiveRadius - 4;
+
+                const dx = b.x - dome.cx;
+                const dy = b.y - dome.cy;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist > maxDist && dist > 0) {
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    b.x = dome.cx + nx * maxDist;
+                    b.y = dome.cy + ny * maxDist;
+
+                    const dot = b.vx * nx + b.vy * ny;
+                    const bounce = isMixingFast ? 0.9 : 0.72;
+                    b.vx -= (1 + bounce) * dot * nx;
+                    b.vy -= (1 + bounce) * dot * ny;
+                }
+            }
+
+            // Ball-to-ball collisions in XY for similar Z depth
+            for (let i = 0; i < balls.length; i++) {
+                for (let j = i + 1; j < balls.length; j++) {
+                    const a = balls[i];
+                    const b = balls[j];
+                    if (Math.abs(a.z - b.z) > 0.65) continue; // Allow passing in front/behind
+
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = a.baseRadius + b.baseRadius;
+
+                    if (dist < minDist && dist > 0.001) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        const overlap = (minDist - dist) * 0.48;
+                        a.x -= nx * overlap;
+                        a.y -= ny * overlap;
+                        b.x += nx * overlap;
+                        b.y += ny * overlap;
+
+                        const rvx = b.vx - a.vx;
+                        const rvy = b.vy - a.vy;
+                        const velAlongNormal = rvx * nx + rvy * ny;
+                        if (velAlongNormal < 0) {
+                            const jImp = -0.8 * velAlongNormal;
+                            a.vx -= jImp * nx;
+                            a.vy -= jImp * ny;
+                            b.vx += jImp * nx;
+                            b.vy += jImp * ny;
+                        }
+                    }
+                }
+            }
+
+            // Update bottom exit chute ball animation
+            if (chuteBall) {
+                chuteBall.progress += 0.045;
+                if (chuteBall.progress >= 1.2) {
+                    chuteBall = null;
+                }
+            }
+        }
+
+        function drawMachine() {
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            ctx.clearRect(0, 0, w, h);
+
+            const { cx, cy, r } = dome;
+
+            // 1. Soft Ambient Ground Shadow under pedestal
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + r * 1.26, r * 1.05, r * 0.22, 0, 0, Math.PI * 2);
+            const groundGrad = ctx.createRadialGradient(cx, cy + r * 1.26, r * 0.1, cx, cy + r * 1.26, r * 1.05);
+            groundGrad.addColorStop(0, 'rgba(2, 24, 62, 0.55)');
+            groundGrad.addColorStop(1, 'rgba(2, 24, 62, 0)');
+            ctx.fillStyle = groundGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // 2. 3D Machine Base Pedestal (Multi-layered Blue & Gold)
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + r * 1.13, r * 0.96, r * 0.25, 0, 0, Math.PI * 2);
+            const baseGrad = ctx.createLinearGradient(cx - r, cy + r * 0.9, cx + r, cy + r * 1.35);
+            baseGrad.addColorStop(0, '#003580');
+            baseGrad.addColorStop(0.28, '#0088FF');
+            baseGrad.addColorStop(0.5, '#4DC3FF');
+            baseGrad.addColorStop(0.72, '#0066CC');
+            baseGrad.addColorStop(1, '#00265C');
+            ctx.fillStyle = baseGrad;
+            ctx.fill();
+            ctx.lineWidth = 5;
+            const goldRim = ctx.createLinearGradient(cx - r, cy + r, cx + r, cy + r * 1.2);
+            goldRim.addColorStop(0, '#B87A00');
+            goldRim.addColorStop(0.3, '#FFE866');
+            goldRim.addColorStop(0.5, '#FFB800');
+            goldRim.addColorStop(0.8, '#FFE866');
+            goldRim.addColorStop(1, '#8F5E00');
+            ctx.strokeStyle = goldRim;
+            ctx.stroke();
+
+            // Inner glowing pedestal bevel
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + r * 1.08, r * 0.72, r * 0.14, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
+
+            // 3. Top Golden Crown / Air Vent Cap
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(cx - r * 0.26, cy - r * 1.17, r * 0.52, r * 0.24, 12);
+            const topGrad = ctx.createLinearGradient(cx - r * 0.26, cy - r * 1.17, cx + r * 0.26, cy - r * 0.93);
+            topGrad.addColorStop(0, '#B87A00');
+            topGrad.addColorStop(0.28, '#FFF08A');
+            topGrad.addColorStop(0.65, '#FFB800');
+            topGrad.addColorStop(1, '#8F5E00');
+            ctx.fillStyle = topGrad;
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#062152';
+            ctx.stroke();
+
+            // Decorative golden wings
+            ctx.fillStyle = '#FFE44D';
+            ctx.beginPath();
+            ctx.moveTo(cx - r * 0.18, cy - r * 1.1);
+            ctx.lineTo(cx - r * 0.52, cy - r * 1.24);
+            ctx.lineTo(cx - r * 0.45, cy - r * 1.11);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx + r * 0.18, cy - r * 1.1);
+            ctx.lineTo(cx + r * 0.52, cy - r * 1.24);
+            ctx.lineTo(cx + r * 0.45, cy - r * 1.11);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Deep Concave Inner Glass Chamber Backdrop (Makes balls pop in 3D!)
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 2, 0, Math.PI * 2);
+            const chamberGrad = ctx.createRadialGradient(
+                cx - r * 0.25, cy - r * 0.3, r * 0.08,
+                cx, cy + r * 0.15, r * 1.08
+            );
+            chamberGrad.addColorStop(0, 'rgba(130, 215, 255, 0.58)');
+            chamberGrad.addColorStop(0.45, 'rgba(18, 95, 195, 0.62)');
+            chamberGrad.addColorStop(0.85, 'rgba(5, 38, 105, 0.85)');
+            chamberGrad.addColorStop(1, 'rgba(2, 20, 62, 0.94)');
+            ctx.fillStyle = chamberGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // 5. Draw 3D Balls sorted by Z-depth (Back -> Front)
+            const sortedBalls = [...balls].sort((a, b) => a.z - b.z);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 3, 0, Math.PI * 2);
+            ctx.clip();
+
+            sortedBalls.forEach(b => {
+                // Perspective scaling & depth lighting
+                const depthNorm = (b.z + 1) * 0.5; // 0 (back) .. 1 (front)
+                const scale = 0.8 + depthNorm * 0.34;
+                const rad = b.baseRadius * scale;
+                const isExcluded = settings.excludedNumbers.includes(b.id);
+                const isFocused = isNumberInFocusedRanges(b.id);
+
+                ctx.save();
+                if (isExcluded) {
+                    ctx.globalAlpha = 0.28;
+                }
+
+                // Subtle soft shadow behind/below ball for floating 3D separation
+                ctx.beginPath();
+                ctx.arc(b.x + 2, b.y + 3.5, rad * 0.98, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 12, 38, ${0.15 + depthNorm * 0.18})`;
+                ctx.fill();
+
+                // Realistic 3D sphere shading (highlight -> rich core -> dark terminator)
+                const grad = ctx.createRadialGradient(
+                    b.x - rad * 0.34, b.y - rad * 0.38, rad * 0.06,
+                    b.x, b.y, rad
+                );
+                grad.addColorStop(0, '#FFFFFF');
+                grad.addColorStop(0.18, b.light);
+                grad.addColorStop(0.55, b.color);
+                grad.addColorStop(0.88, b.dark);
+                grad.addColorStop(1, '#0F172A');
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, rad, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // Subtle golden glowing ring for focused-range balls
+                if (isFocused && !isExcluded) {
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, rad + 1.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(255, 228, 77, 0.9)';
+                    ctx.lineWidth = Math.max(1.8, rad * 0.14);
+                    ctx.stroke();
+                }
+
+                // Subtle warm bounce light at bottom-right edge
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, rad * 0.92, 0.2 * Math.PI, 0.58 * Math.PI);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.lineWidth = Math.max(1, rad * 0.11);
+                ctx.stroke();
+
+                // White inner number circle
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, rad * 0.56, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.78 + depthNorm * 0.2})`;
+                ctx.fill();
+
+                // Crisp number text
+                ctx.font = `900 ${Math.floor(rad * 0.72)}px 'Noto Sans KR', sans-serif`;
+                ctx.fillStyle = '#0F172A';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(b.label, b.x, b.y + 0.8);
+
+                // Darken back balls gently for atmospheric depth
+                if (depthNorm < 0.55) {
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, rad, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(8, 35, 95, ${(0.55 - depthNorm) * 0.5})`;
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            // Inner ambient occlusion shadow ring along the glass edge
+            const aoGrad = ctx.createRadialGradient(cx, cy, r * 0.76, cx, cy, r);
+            aoGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+            aoGrad.addColorStop(1, 'rgba(2, 18, 54, 0.62)');
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = aoGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // 6. Realistic Curved Glass Dome Reflections (Top-left crescent + Bottom-right rim)
+            ctx.save();
+            // Crisp top-left crescent highlight
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.87, Math.PI * 1.08, Math.PI * 1.44);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.lineWidth = Math.max(6, r * 0.065);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Secondary sparkle dot next to crescent
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.87, Math.PI * 1.49, Math.PI * 1.54);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+            ctx.lineWidth = Math.max(5, r * 0.058);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Soft bottom-right refraction rim light
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.9, Math.PI * 0.14, Math.PI * 0.42);
+            ctx.strokeStyle = 'rgba(130, 225, 255, 0.45)';
+            ctx.lineWidth = Math.max(4, r * 0.038);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            // 7. Outer Multi-layered Metallic Blue & Gold 3D Bezel
+            ctx.save();
+            // Outer dark outline
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#062152';
+            ctx.stroke();
+
+            // Metallic Blue bevel ring
+            const blueBezel = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+            blueBezel.addColorStop(0, '#4DC3FF');
+            blueBezel.addColorStop(0.4, '#0077FF');
+            blueBezel.addColorStop(0.75, '#0044AA');
+            blueBezel.addColorStop(1, '#00265C');
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.lineWidth = 11;
+            ctx.strokeStyle = blueBezel;
+            ctx.stroke();
+
+            // Outer Gold glossy ring
+            const goldBezel = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+            goldBezel.addColorStop(0, '#FFF08A');
+            goldBezel.addColorStop(0.35, '#FFB800');
+            goldBezel.addColorStop(0.65, '#C98200');
+            goldBezel.addColorStop(1, '#FFE44D');
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldBezel;
+            ctx.stroke();
+
+            // Star Badges left & right
+            drawStarBadge(cx - r - 2, cy + 2, Math.max(15, r * 0.135));
+            drawStarBadge(cx + r + 2, cy + 2, Math.max(15, r * 0.135));
+            ctx.restore();
+
+            // 8. Mechanical Golden Exit Chute at Bottom Center
+            ctx.save();
+            const chuteW = r * 0.44;
+            const chuteH = r * 0.24;
+            const chuteY = cy + r - 8;
+            ctx.beginPath();
+            ctx.roundRect(cx - chuteW / 2, chuteY, chuteW, chuteH, 10);
+            const chuteGrad = ctx.createLinearGradient(cx - chuteW / 2, chuteY, cx + chuteW / 2, chuteY + chuteH);
+            chuteGrad.addColorStop(0, '#B87A00');
+            chuteGrad.addColorStop(0.3, '#FFF08A');
+            chuteGrad.addColorStop(0.7, '#FFB800');
+            chuteGrad.addColorStop(1, '#8F5E00');
+            ctx.fillStyle = chuteGrad;
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#062152';
+            ctx.stroke();
+
+            // Inner dark chute opening
+            ctx.beginPath();
+            ctx.roundRect(cx - chuteW * 0.36, chuteY + chuteH * 0.26, chuteW * 0.72, chuteH * 0.56, 7);
+            ctx.fillStyle = '#061533';
+            ctx.fill();
+            ctx.restore();
+
+            // 9. Animated Ball Popping out of Exit Chute
+            if (chuteBall) {
+                const p = Math.min(1, chuteBall.progress);
+                const easeOut = 1 - Math.pow(1 - p, 3);
+                const bx = cx;
+                const by = cy + r + easeOut * (r * 0.22);
+                const br = r * (0.1 + easeOut * 0.13);
+
+                ctx.save();
+                const grad = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.35, br * 0.08, bx, by, br);
+                grad.addColorStop(0, '#FFFFFF');
+                grad.addColorStop(0.25, chuteBall.light);
+                grad.addColorStop(0.6, chuteBall.color);
+                grad.addColorStop(1, chuteBall.dark);
+
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(bx, by, br * 0.56, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                ctx.font = `900 ${Math.floor(br * 0.76)}px 'Noto Sans KR', sans-serif`;
+                ctx.fillStyle = '#0F172A';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(chuteBall.label, bx, by + 1);
+                ctx.restore();
+            }
+        }
+
+        function drawStarBadge(x, y, radius) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            const bg = ctx.createRadialGradient(x - 3, y - 3, 2, x, y, radius);
+            bg.addColorStop(0, '#4DC3FF');
+            bg.addColorStop(1, '#0044AA');
+            ctx.fillStyle = bg;
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#FFD700';
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFE44D';
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+                const sx = x + Math.cos(a) * (radius * 0.62);
+                const sy = y + Math.sin(a) * (radius * 0.62);
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function loop() {
+            updatePhysics();
+            drawMachine();
+            requestAnimationFrame(loop);
+        }
+
+        /* =========================================================
+           4. CONFETTI CELEBRATION ENGINE
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettis = [];
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti(count = 120) {
+            const colors = ['#FFE44D', '#FF4757', '#2ED573', '#2589FF', '#FFFFFF', '#FF9F43'];
+            for (let i = 0; i < count; i++) {
+                confettis.push({
+                    x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 160,
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: -Math.random() * 14 - 4,
+                    size: Math.random() * 9 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.35
+                });
+            }
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettis.length - 1; i >= 0; i--) {
+                const p = confettis[i];
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.rotSpeed;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+                cCtx.restore();
+
+                if (p.y > confettiCanvas.height + 24) {
+                    confettis.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+
+        /* =========================================================
+           5. UI RENDERING & MODE SWITCHING
+           ========================================================= */
+        function createBallHtml(num, sizeClass = 'text-lg sm:text-xl') {
+            const c = getLottoColor(num);
+            return `<div class="aspect-square rounded-full ball-gloss flex items-center justify-center border-2 border-white/75 animate-slot-bounce"
+                         style="background: radial-gradient(circle at 30% 30%, ${c.light}, ${c.main} 55%, ${c.dark});">
+                        <span class="font-display ${sizeClass} text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.65)]">${num}</span>
+                    </div>`;
+        }
+
+        function renderSingleSlots() {
+            const container = document.getElementById('lottoSlots');
+            container.innerHTML = '';
+            for (let i = 0; i < 6; i++) {
+                const num = drawnSingleNumbers[i];
+                if (num !== undefined) {
+                    container.insertAdjacentHTML('beforeend', createBallHtml(num));
+                } else {
+                    const slot = document.createElement('div');
+                    slot.className = 'aspect-square rounded-full bg-[#062152]/75 border-2 border-[#4DC3FF]/45 flex items-center justify-center text-[#4DC3FF] font-display text-xl shadow-inner';
+                    slot.textContent = '?';
+                    container.appendChild(slot);
+                }
+            }
+        }
+
+        function renderMultiBoard() {
+            const list = document.getElementById('multiGamesList');
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            list.innerHTML = '';
+
+            for (let r = 0; r < 5; r++) {
+                const nums = drawnMultiGames[r];
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2 bg-[#062152]/70 rounded-2xl px-2.5 py-2 border border-sky-300/30';
+                if (nums) row.classList.add('animate-row-in');
+
+                const labelBadge = `<div class="w-7 h-7 rounded-full bg-gradient-to-b from-[#FFE44D] to-[#FFB800] text-[#0B3B8C] font-display text-base flex items-center justify-center border border-[#0B3B8C] shrink-0 shadow">${labels[r]}</div>`;
+
+                let ballsHtml = '';
+                let statsHtml = '';
+                if (nums && nums.length === 6) {
+                    const sum = nums.reduce((acc, v) => acc + v, 0);
+                    const odd = nums.filter(v => v % 2 === 1).length;
+                    const even = 6 - odd;
+                    ballsHtml = `<div class="grid grid-cols-6 gap-1.5 flex-1">
+                        ${nums.map(n => createBallHtml(n, 'text-sm sm:text-base')).join('')}
+                    </div>`;
+                    statsHtml = `<div class="text-[10px] leading-tight text-sky-200/90 text-right shrink-0 w-12">
+                        <div>합 <strong class="text-[#FFE44D]">${sum}</strong></div>
+                        <div>${odd}:${even}</div>
+                    </div>`;
+                } else {
+                    ballsHtml = `<div class="grid grid-cols-6 gap-1.5 flex-1">
+                        ${Array(6).fill(`<div class="aspect-square rounded-full bg-[#0A2C6B]/80 border border-[#4DC3FF]/30 flex items-center justify-center text-sky-400/70 font-display text-sm">?</div>`).join('')}
+                    </div>`;
+                    statsHtml = `<div class="text-[10px] leading-tight text-sky-400/50 text-right shrink-0 w-12">-</div>`;
+                }
+
+                row.innerHTML = labelBadge + ballsHtml + statsHtml;
+                list.appendChild(row);
+            }
+
+            document.getElementById('multiProgressBadge').textContent = `${drawnMultiGames.length} / 5 게임`;
+        }
+
+        function switchMode(mode) {
+            if (isDrawing) return;
+            drawMode = mode;
+
+            const tabSingle = document.getElementById('tabSingle');
+            const tabMulti = document.getElementById('tabMulti');
+            const singleContainer = document.getElementById('singleSlotsContainer');
+            const multiContainer = document.getElementById('multiBoardContainer');
+            const actionText = document.getElementById('actionText');
+            const toast = document.getElementById('statusToast');
+            toast.textContent = '';
+
+            if (mode === 'single') {
+                tabSingle.className = 'flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-active transition flex items-center justify-center gap-1.5';
+                tabMulti.className = 'flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-inactive transition flex items-center justify-center gap-1.5';
+                singleContainer.classList.remove('hidden');
+                multiContainer.classList.add('hidden');
+                actionText.textContent = drawnSingleNumbers.length === 6 ? '다시 추첨' : '추첨 시작';
+                renderSingleSlots();
+                createAll45Balls([...drawnSingleNumbers, ...settings.excludedNumbers]);
+            } else {
+                tabMulti.className = 'flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-active transition flex items-center justify-center gap-1.5';
+                tabSingle.className = 'flex-1 py-2 rounded-xl font-display text-base sm:text-lg tab-inactive transition flex items-center justify-center gap-1.5';
+                singleContainer.classList.add('hidden');
+                multiContainer.classList.remove('hidden');
+                actionText.textContent = drawnMultiGames.length === 5 ? '다시 추첨' : '5게임 추첨 시작';
+                renderMultiBoard();
+                createAll45Balls(settings.excludedNumbers);
+            }
+        }
+
+        function handleReset() {
+            if (isDrawing) return;
+            drawnSingleNumbers = [];
+            drawnMultiGames = [];
+            chuteBall = null;
+            document.getElementById('singleStatusBadge').textContent = '대기 중';
+            document.getElementById('statusToast').textContent = '초기화되었습니다.';
+            document.getElementById('actionText').textContent = drawMode === 'single' ? '추첨 시작' : '5게임 추첨 시작';
+            renderSingleSlots();
+            renderMultiBoard();
+            createAll45Balls(settings.excludedNumbers);
+            playPopSound(0.85);
+        }
+
+        /* =========================================================
+           6. DRAW FLOW LOGIC (1-GAME & 5-GAME WITH WEIGHTS/FILTERS)
+           ========================================================= */
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function computeNumberStats() {
+            const counts = Array(46).fill(0);
+            const lastSeen = Array(46).fill(Infinity); // 0 = most recent round
+            drawHistory.forEach((entry, idx) => {
+                entry.numbers.forEach(n => {
+                    if (n >= 1 && n <= 45) {
+                        counts[n]++;
+                        if (lastSeen[n] === Infinity) lastSeen[n] = idx;
+                    }
+                });
+            });
+            return { counts, lastSeen };
+        }
+
+        function getNumberWeight(num, stats) {
+            let strategyWeight = 1;
+            const hasHistory = drawHistory.length > 0;
+            if (hasHistory && settings.strategyMode !== 'uniform') {
+                const count = stats.counts[num];
+                const unseenGap = stats.lastSeen[num] === Infinity ? drawHistory.length + 2 : stats.lastSeen[num];
+                if (settings.strategyMode === 'hot') {
+                    strategyWeight = 1 + count * 1.4;
+                } else if (settings.strategyMode === 'balanced') {
+                    strategyWeight = 1 + count * 0.6 + Math.min(unseenGap, 15) * 0.28;
+                }
+            }
+
+            const rangeWeight = isNumberInFocusedRanges(num) ? Number(settings.rangeIntensity) : 1;
+            return Math.max(0.01, strategyWeight * rangeWeight);
+        }
+
+        function weightedSampleWithoutReplacement(pool, k, stats) {
+            const candidates = [...pool];
+            const picked = [];
+            while (picked.length < k && candidates.length > 0) {
+                const weights = candidates.map(n => getNumberWeight(n, stats));
+                const totalW = weights.reduce((a, b) => a + b, 0);
+                let r = Math.random() * totalW;
+                let chosenIdx = 0;
+                for (let i = 0; i < weights.length; i++) {
+                    r -= weights[i];
+                    if (r <= 0) {
+                        chosenIdx = i;
+                        break;
+                    }
+                }
+                picked.push(candidates.splice(chosenIdx, 1)[0]);
+            }
+            return picked;
+        }
+
+        function pick6WithStrategy(keepDrawOrder = false) {
+            const excludedSet = new Set(settings.excludedNumbers);
+            const selected = [];
+            const selectedSet = new Set();
+
+            for (const f of settings.fixedNumbers) {
+                if (!excludedSet.has(f) && !selectedSet.has(f) && selected.length < 6) {
+                    selected.push(f);
+                    selectedSet.add(f);
+                }
+            }
+
+            const stats = computeNumberStats();
+
+            if (settings.carryOver && drawHistory.length > 0 && selected.length < 6) {
+                const lastRoundNums = drawHistory[0].numbers.filter(n => !excludedSet.has(n) && !selectedSet.has(n));
+                if (lastRoundNums.length > 0) {
+                    const targetCarry = Math.random() < 0.5 ? 1 : 2;
+                    const maxCarry = Math.min(targetCarry, lastRoundNums.length, 6 - selected.length);
+                    const carryPicks = weightedSampleWithoutReplacement(lastRoundNums, maxCarry, stats);
+                    carryPicks.forEach(n => {
+                        selected.push(n);
+                        selectedSet.add(n);
+                    });
+                }
+            }
+
+            const remainingPool = [];
+            for (let n = 1; n <= 45; n++) {
+                if (!excludedSet.has(n) && !selectedSet.has(n)) remainingPool.push(n);
+            }
+            const need = 6 - selected.length;
+            if (need > 0) {
+                const picks = weightedSampleWithoutReplacement(remainingPool, need, stats);
+                selected.push(...picks);
+            }
+
+            return keepDrawOrder ? selected : selected.sort((a, b) => a - b);
+        }
+
+        function pick6UniqueSorted() {
+            return pick6WithStrategy(false);
+        }
+
+        function setButtonsDisabled(disabled) {
+            document.getElementById('actionBtn').disabled = disabled;
+            document.getElementById('resetBtn').disabled = disabled;
+            document.getElementById('tabSingle').disabled = disabled;
+            document.getElementById('tabMulti').disabled = disabled;
+            document.getElementById('openSettingsBtn').disabled = disabled;
+        }
+
+        async function handleStartDraw() {
+            initAudio();
+            if (isDrawing) return;
+
+            const availableCount = 45 - settings.excludedNumbers.length;
+            if (availableCount < 6) {
+                document.getElementById('statusToast').textContent = '제외수가 너무 많습니다. 최소 6개 이상은 남아 있어야 합니다.';
+                openSettingsModal();
+                return;
+            }
+
+            if (drawMode === 'single') {
+                await runSingleDraw();
+            } else {
+                await runMultiDraw();
+            }
+        }
+
+        async function runSingleDraw() {
+            isDrawing = true;
+            setButtonsDisabled(true);
+            drawnSingleNumbers = [];
+            renderSingleSlots();
+            createAll45Balls(settings.excludedNumbers);
+
+            const actionText = document.getElementById('actionText');
+            const badge = document.getElementById('singleStatusBadge');
+            const toast = document.getElementById('statusToast');
+            actionText.textContent = '추첨 중...';
+            badge.textContent = '추첨 진행 중';
+            toast.textContent = '추첨기 안에서 행운의 공들이 섞이고 있어요!';
+
+            const selected = pick6WithStrategy(true);
+
+            const orderLabels = ['하나!', '둘!', '셋!', '넷!', '다섯!', '마지막 여섯!'];
+            const overlay = document.getElementById('ballPopupOverlay');
+            const popupOrder = document.getElementById('popupOrderText');
+            const popupBall = document.getElementById('popupBall');
+            const popupNum = document.getElementById('popupBallNum');
+
+            isMixingFast = true;
+
+            for (let i = 0; i < 6; i++) {
+                for (let t = 0; t < 5; t++) {
+                    playMixTick();
+                    await sleep(90);
+                }
+
+                const num = selected[i];
+                drawnSingleNumbers.push(num);
+                balls = balls.filter(b => b.id !== num);
+                triggerChuteBall(num);
+
+                const c = getLottoColor(num);
+                popupOrder.textContent = orderLabels[i];
+                popupBall.style.background = `radial-gradient(circle at 30% 30%, ${c.light}, ${c.main} 55%, ${c.dark})`;
+                popupNum.textContent = num;
+
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                const content = document.getElementById('ballPopupContent');
+                content.classList.remove('animate-pop-ball');
+                void content.offsetWidth;
+                content.classList.add('animate-pop-ball');
+
+                playPopSound(1 + i * 0.05);
+                renderSingleSlots();
+
+                await sleep(600);
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+
+            isMixingFast = false;
+            drawnSingleNumbers.sort((a, b) => a - b);
+            renderSingleSlots();
+            badge.textContent = '추첨 완료!';
+            toast.textContent = '오늘의 행운 번호 6개 완성!';
+            playFanfare();
+            launchConfetti(140);
+
+            showResultModal(drawnSingleNumbers);
+
+            setButtonsDisabled(false);
+            actionText.textContent = '다시 추첨';
+            isDrawing = false;
+        }
+
+        async function runMultiDraw() {
+            isDrawing = true;
+            setButtonsDisabled(true);
+            drawnMultiGames = [];
+            renderMultiBoard();
+            createAll45Balls(settings.excludedNumbers);
+
+            const actionText = document.getElementById('actionText');
+            const toast = document.getElementById('statusToast');
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            actionText.textContent = '추첨 중...';
+            toast.textContent = '5게임(A~E) 번호를 연속으로 추첨하고 있어요!';
+            isMixingFast = true;
+
+            for (let g = 0; g < 5; g++) {
+                for (let t = 0; t < 4; t++) {
+                    playMixTick();
+                    await sleep(75);
+                }
+
+                const gameNums = pick6UniqueSorted();
+                drawnMultiGames.push(gameNums);
+                triggerChuteBall(gameNums[5]);
+                playPopSound(0.95 + g * 0.08);
+                renderMultiBoard();
+                toast.textContent = `${labels[g]} 게임 번호가 완성되었습니다!`;
+                await sleep(240);
+            }
+
+            isMixingFast = false;
+            playFanfare();
+            launchConfetti(160);
+            toast.textContent = '행운의 5게임(A~E) 추첨이 모두 완료되었습니다!';
+
+            setButtonsDisabled(false);
+            actionText.textContent = '다시 추첨';
+            isDrawing = false;
+        }
+
+        function showResultModal(numbers) {
+            const modal = document.getElementById('resultModal');
+            const visual = document.getElementById('modalVisual');
+            visual.innerHTML = `
+                <div class="grid grid-cols-6 gap-1.5 w-full">
+                    ${numbers.map(n => createBallHtml(n, 'text-lg')).join('')}
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================
+           6.5 SETTINGS MODAL, DATA MANAGEMENT & STATS RENDERING
+           ========================================================= */
+        function openSettingsModal(focusSectionId = null) {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderSettingsUI();
+            if (focusSectionId) {
+                setTimeout(() => {
+                    const target = document.getElementById(focusSectionId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        const input = document.getElementById('quickExcludeInput');
+                        if (focusSectionId === 'fixedExcludedSection' && input) input.focus();
+                    }
+                }, 60);
+            }
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderSummaryBadges();
+            createAll45Balls(drawMode === 'single' ? [...drawnSingleNumbers, ...settings.excludedNumbers] : settings.excludedNumbers);
+        }
+
+        function setQuickExcludeFeedback(msg) {
+            const el = document.getElementById('quickExcludeFeedback');
+            if (el) el.textContent = msg;
+        }
+
+        function applyQuickExclude() {
+            const input = document.getElementById('quickExcludeInput');
+            if (!input) return;
+            const raw = input.value.trim();
+            if (!raw) {
+                setQuickExcludeFeedback('제외할 번호를 입력해 주세요. (예: 1, 5, 12 23)');
+                return;
+            }
+            const tokens = raw.split(/[\s,;|\t]+/).filter(Boolean);
+            const validNums = [];
+            const invalidTokens = [];
+            for (const t of tokens) {
+                const n = Number(t);
+                if (Number.isInteger(n) && n >= 1 && n <= 45) {
+                    validNums.push(n);
+                } else {
+                    invalidTokens.push(t);
+                }
+            }
+            if (validNums.length === 0) {
+                setQuickExcludeFeedback('1~45 사이의 유효한 숫자가 없습니다.');
+                return;
+            }
+
+            const movedFromFixed = [];
+            let addedCount = 0;
+            const uniqueValid = [...new Set(validNums)];
+            for (const n of uniqueValid) {
+                const fIdx = settings.fixedNumbers.indexOf(n);
+                if (fIdx >= 0) {
+                    settings.fixedNumbers.splice(fIdx, 1);
+                    movedFromFixed.push(n);
+                }
+                if (!settings.excludedNumbers.includes(n)) {
+                    settings.excludedNumbers.push(n);
+                    addedCount++;
+                }
+            }
+            settings.excludedNumbers.sort((a, b) => a - b);
+
+            saveSettingsToStorage();
+            renderMiniNumberGrid();
+            renderSummaryBadges();
+            createAll45Balls(drawMode === 'single' ? [...drawnSingleNumbers, ...settings.excludedNumbers] : settings.excludedNumbers);
+            input.value = '';
+
+            const parts = [];
+            if (addedCount > 0) parts.push(`${addedCount}개 제외 추가`);
+            if (movedFromFixed.length > 0) parts.push(`고정수(${movedFromFixed.join(', ')})를 제외수로 이동`);
+            if (invalidTokens.length > 0) parts.push(`무시됨: ${invalidTokens.join(', ')}`);
+            setQuickExcludeFeedback(parts.length > 0 ? parts.join(' · ') : '이미 제외수로 등록된 번호들입니다.');
+        }
+
+        function clearExcludedOnly(e) {
+            if (e) e.stopPropagation();
+            settings.excludedNumbers = [];
+            saveSettingsToStorage();
+            renderMiniNumberGrid();
+            renderSummaryBadges();
+            createAll45Balls(drawMode === 'single' ? drawnSingleNumbers : []);
+            setQuickExcludeFeedback('제외수가 모두 해제되었습니다.');
+            setSettingsFeedback('제외수가 모두 해제되었습니다.');
+            const toast = document.getElementById('statusToast');
+            if (toast) toast.textContent = '제외수가 모두 해제되었습니다.';
+        }
+
+        function setSettingsFeedback(msg) {
+            const el = document.getElementById('settingsFeedback');
+            if (el) el.textContent = msg;
+        }
+
+        function setStrategyMode(mode) {
+            settings.strategyMode = mode;
+            saveSettingsToStorage();
+            renderSummaryBadges();
+        }
+
+        function toggleRange(rangeKey) {
+            const idx = settings.focusedRanges.indexOf(rangeKey);
+            if (idx >= 0) {
+                settings.focusedRanges.splice(idx, 1);
+            } else {
+                settings.focusedRanges.push(rangeKey);
+            }
+            saveSettingsToStorage();
+            renderRangeChips();
+            renderSummaryBadges();
+        }
+
+        function clearFocusedRanges() {
+            settings.focusedRanges = [];
+            saveSettingsToStorage();
+            renderRangeChips();
+            renderSummaryBadges();
+        }
+
+        function setRangeIntensity(val) {
+            settings.rangeIntensity = Number(val);
+            saveSettingsToStorage();
+            renderSummaryBadges();
+        }
+
+        function cycleNumberState(num) {
+            const fIdx = settings.fixedNumbers.indexOf(num);
+            const eIdx = settings.excludedNumbers.indexOf(num);
+
+            if (fIdx === -1 && eIdx === -1) {
+                if (settings.fixedNumbers.length >= 5) {
+                    setSettingsFeedback('고정수는 최대 5개까지 선택할 수 있습니다.');
+                    settings.excludedNumbers.push(num);
+                } else {
+                    settings.fixedNumbers.push(num);
+                    settings.fixedNumbers.sort((a, b) => a - b);
+                    setSettingsFeedback('');
+                }
+            } else if (fIdx >= 0) {
+                settings.fixedNumbers.splice(fIdx, 1);
+                settings.excludedNumbers.push(num);
+                settings.excludedNumbers.sort((a, b) => a - b);
+                setSettingsFeedback('');
+            } else {
+                settings.excludedNumbers.splice(eIdx, 1);
+                setSettingsFeedback('');
+            }
+
+            saveSettingsToStorage();
+            renderMiniNumberGrid();
+            renderSummaryBadges();
+            createAll45Balls(drawMode === 'single' ? [...drawnSingleNumbers, ...settings.excludedNumbers] : settings.excludedNumbers);
+        }
+
+        function clearFixedAndExcluded() {
+            settings.fixedNumbers = [];
+            settings.excludedNumbers = [];
+            saveSettingsToStorage();
+            renderMiniNumberGrid();
+            renderSummaryBadges();
+            createAll45Balls(drawMode === 'single' ? drawnSingleNumbers : []);
+            setQuickExcludeFeedback('');
+            setSettingsFeedback('고정수와 제외수가 초기화되었습니다.');
+        }
+
+        function toggleCarryOver(checked) {
+            settings.carryOver = checked;
+            saveSettingsToStorage();
+            renderSummaryBadges();
+        }
+
+        function parseLineNumbers(line) {
+            const cleaned = line.trim();
+            if (!cleaned) return null;
+            if (/회차|당첨번호|보너스|추첨일|round|draw/i.test(cleaned) && !/\d{1,2}\s*[,\t]\s*\d{1,2}/.test(cleaned)) {
+                return null;
+            }
+
+            const rawTokens = cleaned.split(/[\s,;|\t]+/).filter(Boolean);
+            const nums = rawTokens
+                .map(t => Number(t.replace(/^\+/, '').replace(/[^0-9.-]/g, '')))
+                .filter(n => Number.isInteger(n));
+
+            if (nums.length < 6) return null;
+
+            let roundLabel;
+            let bonusNum;
+            let candidates = nums;
+            if (nums.length >= 8 && nums[0] >= 500) {
+                roundLabel = `${nums[0]}회`;
+                candidates = nums.slice(1, 7);
+                if (nums[7] >= 1 && nums[7] <= 45) bonusNum = nums[7];
+            } else if (nums.length === 7 && nums[0] >= 500) {
+                roundLabel = `${nums[0]}회`;
+                candidates = nums.slice(1, 7);
+            } else if (nums.length >= 7 && nums[0] > 45) {
+                roundLabel = `${nums[0]}회`;
+                candidates = nums.slice(1, 7);
+                if (nums[7] >= 1 && nums[7] <= 45) bonusNum = nums[7];
+            } else {
+                candidates = nums.slice(0, 6);
+            }
+
+            if (candidates.length !== 6 || candidates.some(n => n < 1 || n > 45)) {
+                const validPool = nums.filter(n => n >= 1 && n <= 45);
+                if (validPool.length >= 6) {
+                    candidates = validPool.slice(0, 6);
+                } else {
+                    return null;
+                }
+            }
+
+            const unique = [...new Set(candidates)];
+            if (unique.length !== 6) return null;
+            return { round: roundLabel, numbers: unique.sort((a, b) => a - b), bonus: bonusNum };
+        }
+
+        function downloadSampleCsv() {
+            const rows = ['회차,번호1,번호2,번호3,번호4,번호5,번호6,보너스'];
+            const base = [
+                [1148, 3, 11, 19, 25, 33, 42, 7],
+                [1147, 5, 14, 22, 28, 36, 44, 12],
+                [1146, 1, 9, 17, 24, 31, 40, 29],
+                [1145, 6, 13, 21, 27, 35, 45, 8],
+                [1144, 2, 10, 18, 26, 34, 41, 15]
+            ];
+            base.forEach(r => rows.push(r.join(',')));
+            const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'lotto_sample_history.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            setSettingsFeedback('샘플 CSV 파일(보너스 열 포함 형식)을 다운로드했습니다.');
+        }
+
+        async function fetchLatestWinningNumbers() {
+            const btn = document.getElementById('autoUpdateBtn');
+            if (btn) btn.disabled = true;
+            setSettingsFeedback('최신 당첨번호 자동 조회를 시도 중입니다...');
+
+            try {
+                const latestResp = await fetch('https://www.dhlottery.co.kr/common.do?method=getLottoNumber&drwNo=1150', {
+                    mode: 'cors'
+                });
+                if (!latestResp.ok) throw new Error('HTTP ' + latestResp.status);
+                const data = await latestResp.json();
+                if (data && data.returnValue === 'success') {
+                    const nums = [
+                        data.drwtNo1, data.drwtNo2, data.drwtNo3,
+                        data.drwtNo4, data.drwtNo5, data.drwtNo6
+                    ].map(Number).sort((a, b) => a - b);
+                    const bonus = Number(data.bnusNo);
+                    const roundLabel = `${data.drwNo}회`;
+                    const exists = drawHistory.some(item => item.round === roundLabel);
+                    if (!exists) {
+                        drawHistory.unshift({ round: roundLabel, numbers: nums, bonus: Number.isInteger(bonus) ? bonus : undefined });
+                        saveHistoryToStorage();
+                        renderLatestWinningBanner();
+                        renderStatsAndHistory();
+                        renderSummaryBadges();
+                        setSettingsFeedback(`${roundLabel} 당첨번호를 자동으로 반영했습니다.`);
+                    } else {
+                        setSettingsFeedback(`${roundLabel} 데이터가 이미 저장되어 있습니다.`);
+                    }
+                    return;
+                }
+                throw new Error('Invalid payload');
+            } catch (err) {
+                setSettingsFeedback('자동 업데이트가 브라우저 보안(CORS)으로 차단되었습니다. 샘플 CSV 다운로드 후 업로드하거나 직접 입력해 주세요.');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function handleCsvUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result || '';
+                const lines = text.split(/\r?\n/);
+                const parsedRows = [];
+                for (const line of lines) {
+                    const row = parseLineNumbers(line);
+                    if (row) parsedRows.push(row);
+                }
+                if (parsedRows.length === 0) {
+                    setSettingsFeedback('올바른 6개 번호 형식을 찾지 못했습니다.');
+                    return;
+                }
+                drawHistory = [...parsedRows, ...drawHistory];
+                saveHistoryToStorage();
+                renderLatestWinningBanner();
+                renderStatsAndHistory();
+                renderSummaryBadges();
+                setSettingsFeedback(`${parsedRows.length}회차 데이터가 추가되었습니다.`);
+                event.target.value = '';
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        function addDirectDraw() {
+            const input = document.getElementById('directDrawInput');
+            const raw = input.value.trim();
+            if (!raw) return;
+            const row = parseLineNumbers(raw);
+            if (!row) {
+                setSettingsFeedback('1~45 사이의 서로 다른 숫자 6개를 쉼표나 공백으로 입력해 주세요.');
+                return;
+            }
+            row.round = row.round || `입력 ${drawHistory.length + 1}`;
+            drawHistory.unshift(row);
+            saveHistoryToStorage();
+            input.value = '';
+            renderLatestWinningBanner();
+            renderStatsAndHistory();
+            renderSummaryBadges();
+            setSettingsFeedback('최근 회차 번호가 추가되었습니다.');
+        }
+
+        function deleteHistoryItem(idx) {
+            drawHistory.splice(idx, 1);
+            saveHistoryToStorage();
+            renderLatestWinningBanner();
+            renderStatsAndHistory();
+            renderSummaryBadges();
+        }
+
+        function clearAllHistory() {
+            drawHistory = [];
+            saveHistoryToStorage();
+            renderLatestWinningBanner();
+            renderStatsAndHistory();
+            renderSummaryBadges();
+            setSettingsFeedback('저장된 당첨번호 데이터를 모두 삭제했습니다.');
+        }
+
+        function fillSampleData() {
+            const sample = [];
+            for (let i = 20; i >= 1; i--) {
+                const pool = Array.from({ length: 45 }, (_, k) => k + 1);
+                const nums = [];
+                for (let j = 0; j < 6; j++) {
+                    nums.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+                }
+                sample.push({ round: `샘플 ${i}회`, numbers: nums.sort((a, b) => a - b) });
+            }
+            drawHistory = sample;
+            saveHistoryToStorage();
+            renderStatsAndHistory();
+            renderSummaryBadges();
+            setSettingsFeedback('샘플 20회차 데이터가 채워졌습니다.');
+        }
+
+        function createMiniBadgeBall(num) {
+            const c = getLottoColor(num);
+            return `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold border border-white/60 shadow-sm"
+                          style="background: radial-gradient(circle at 30% 30%, ${c.light}, ${c.main} 60%, ${c.dark}); color: ${c.text};">${num}</span>`;
+        }
+
+        function renderRangeChips() {
+            const buttons = document.querySelectorAll('#rangeChipsContainer button');
+            buttons.forEach(btn => {
+                const key = btn.dataset.range;
+                const active = settings.focusedRanges.includes(key);
+                btn.className = `${active ? 'range-chip-active' : 'range-chip-inactive'} px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition`;
+            });
+        }
+
+        function renderMiniNumberGrid() {
+            const grid = document.getElementById('miniNumberGrid');
+            grid.innerHTML = '';
+            for (let n = 1; n <= 45; n++) {
+                const isFixed = settings.fixedNumbers.includes(n);
+                const isExcl = settings.excludedNumbers.includes(n);
+                const cls = isFixed ? 'num-chip-fixed' : (isExcl ? 'num-chip-excluded' : 'num-chip-normal');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `num-chip ${cls} rounded-lg py-1 text-xs font-bold`;
+                btn.textContent = n;
+                btn.onclick = () => cycleNumberState(n);
+                grid.appendChild(btn);
+            }
+            document.getElementById('fixedExcludedCount').textContent =
+                `고정 ${settings.fixedNumbers.length} · 제외 ${settings.excludedNumbers.length}`;
+        }
+
+        function renderStatsAndHistory() {
+            document.getElementById('historyCountBadge').textContent = `(${drawHistory.length}회차)`;
+            const hotEl = document.getElementById('hotNumbersList');
+            const coldEl = document.getElementById('coldNumbersList');
+            const listEl = document.getElementById('historyListContainer');
+
+            if (drawHistory.length === 0) {
+                hotEl.textContent = '데이터가 없습니다.';
+                coldEl.textContent = '데이터가 없습니다.';
+                listEl.textContent = '등록된 회차가 없습니다.';
+                return;
+            }
+
+            const { counts, lastSeen } = computeNumberStats();
+            const nums = Array.from({ length: 45 }, (_, i) => i + 1);
+
+            const hotTop10 = [...nums].sort((a, b) => counts[b] - counts[a] || a - b).slice(0, 10);
+            hotEl.innerHTML = hotTop10.map(n =>
+                `<span class="inline-flex items-center gap-0.5">${createMiniBadgeBall(n)}<span class="text-[10px] text-sky-200">${counts[n]}</span></span>`
+            ).join('');
+
+            const coldTop = [...nums].sort((a, b) => lastSeen[b] - lastSeen[a] || counts[a] - counts[b]).slice(0, 10);
+            coldEl.innerHTML = coldTop.map(n => createMiniBadgeBall(n)).join('');
+
+            listEl.innerHTML = drawHistory.map((entry, idx) => `
+                <div class="flex items-center justify-between gap-2 bg-[#062152]/70 px-2.5 py-1 rounded-lg border border-sky-300/15">
+                    <span class="text-[11px] font-bold text-[#FFE44D] shrink-0 w-16 truncate">${entry.round || `#${drawHistory.length - idx}`}</span>
+                    <div class="flex items-center gap-1 flex-wrap">
+                        ${entry.numbers.map(n => createMiniBadgeBall(n)).join('')}
+                        ${entry.bonus ? `<span class="text-[10px] font-bold text-sky-300 mx-0.5">+</span>${createMiniBadgeBall(entry.bonus)}` : ''}
+                    </div>
+                    <button onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-100 text-xs font-bold px-1" title="삭제">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function renderLatestWinningBanner() {
+            const labelEl = document.getElementById('latestRoundLabel');
+            const ballsEl = document.getElementById('latestWinningBalls');
+            if (!labelEl || !ballsEl) return;
+
+            if (drawHistory.length === 0) {
+                labelEl.textContent = '지난 회차 없음';
+                ballsEl.innerHTML = '<span class="text-[11px] text-sky-200/80">설정에서 당첨번호를 추가해 주세요.</span>';
+                return;
+            }
+
+            const latest = drawHistory[0];
+            labelEl.textContent = `${latest.round || '직전 회차'} 당첨`;
+            const bonusHtml = latest.bonus
+                ? `<span class="text-xs font-black text-[#FFE44D] mx-0.5">+</span>${createMiniBadgeBall(latest.bonus)}`
+                : '';
+            ballsEl.innerHTML = `${latest.numbers.map(n => createMiniBadgeBall(n)).join('')}${bonusHtml}`;
+        }
+
+        function renderSettingsUI() {
+            const stratRadio = document.querySelector(`input[name="strategyMode"][value="${settings.strategyMode}"]`);
+            if (stratRadio) stratRadio.checked = true;
+
+            const intRadio = document.querySelector(`input[name="rangeIntensity"][value="${settings.rangeIntensity}"]`);
+            if (intRadio) intRadio.checked = true;
+
+            document.getElementById('carryOverCheckbox').checked = settings.carryOver;
+
+            renderRangeChips();
+            renderMiniNumberGrid();
+            renderStatsAndHistory();
+        }
+
+        function renderSummaryBadges() {
+            const bar = document.getElementById('activeSummaryBar');
+            const badges = [];
+
+            const stratNames = { uniform: '균등', hot: '다출수', balanced: '균형형' };
+            badges.push(`<span class="text-[11px] font-bold bg-[#0B3B8C]/80 text-white px-2.5 py-0.5 rounded-full border border-sky-300/40">모드: ${stratNames[settings.strategyMode]}</span>`);
+
+            if (drawHistory.length > 0) {
+                badges.push(`<span class="text-[11px] font-bold bg-[#0B3B8C]/80 text-sky-200 px-2.5 py-0.5 rounded-full border border-sky-300/40">데이터 ${drawHistory.length}회</span>`);
+            }
+            if (settings.fixedNumbers.length > 0) {
+                badges.push(`<span class="text-[11px] font-bold bg-sky-600/90 text-white px-2.5 py-0.5 rounded-full border border-yellow-300/60">고정 ${settings.fixedNumbers.length}</span>`);
+            }
+            if (settings.excludedNumbers.length > 0) {
+                const sortedExcl = [...settings.excludedNumbers].sort((a, b) => a - b);
+                const previewText = sortedExcl.length > 6
+                    ? `${sortedExcl.slice(0, 6).join(', ')} 외 ${sortedExcl.length - 6}개`
+                    : sortedExcl.join(', ');
+                badges.push(
+                    `<span onclick="openSettingsModal('fixedExcludedSection')" title="클릭하여 제외수 수정" class="cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold bg-rose-600/95 hover:bg-rose-500 text-white pl-2.5 pr-1.5 py-0.5 rounded-full border border-rose-200/80 shadow transition">
+                        <span>🚫 제외 ${sortedExcl.length}개 (${previewText})</span>
+                        <button type="button" onclick="clearExcludedOnly(event)" title="제외수 전체 해제" class="ml-0.5 w-4 h-4 rounded-full bg-black/25 hover:bg-black/45 flex items-center justify-center text-[10px] leading-none">✕</button>
+                    </span>`
+                );
+            } else {
+                badges.push(
+                    `<button type="button" onclick="openSettingsModal('fixedExcludedSection')" class="text-[11px] font-bold bg-[#0B3B8C]/75 hover:bg-rose-600/85 text-rose-200 px-2.5 py-0.5 rounded-full border border-rose-300/45 transition">
+                        🚫 제외수 설정
+                    </button>`
+                );
+            }
+            if (settings.carryOver) {
+                badges.push(`<span class="text-[11px] font-bold bg-emerald-600/90 text-white px-2.5 py-0.5 rounded-full border border-emerald-200/60">이월수 ON</span>`);
+            }
+            if (settings.focusedRanges.length > 0) {
+                badges.push(`<span class="text-[11px] font-bold bg-amber-500 text-[#0B3B8C] px-2.5 py-0.5 rounded-full border border-white/70">집중 ${settings.focusedRanges.join(', ')} (${settings.rangeIntensity}x)</span>`);
+            }
+
+            bar.innerHTML = badges.join('');
+        }
+
+        /* =========================================================
+           7. INITIALIZATION
+           ========================================================= */
+        window.addEventListener('resize', () => {
+            resizeMachineCanvas();
+            resizeConfetti();
+            createAll45Balls(drawMode === 'single' ? [...drawnSingleNumbers, ...settings.excludedNumbers] : settings.excludedNumbers);
+        });
+
+        window.onload = function() {
+            loadStateFromStorage();
+            resizeMachineCanvas();
+            resizeConfetti();
+            renderLatestWinningBanner();
+            renderSingleSlots();
+            renderMultiBoard();
+            renderSummaryBadges();
+            createAll45Balls(settings.excludedNumbers);
+            loop();
+            updateConfetti();
+        };
+    </script>
+</body>
+</html>
