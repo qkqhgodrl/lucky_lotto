@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>행운의 로또 6/45 머신 v11</title>
+    <title>일등은 내꼬야 로또 6/45 머신 v11</title>
+    <!-- App Icon (Transparent SVG Mascot Favicon & Apple Touch Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg stroke='%23111827' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cellipse cx='35' cy='96' rx='18' ry='12' transform='rotate(-22 35 96)' fill='%23E2E8F0'/%3E%3Cellipse cx='93' cy='96' rx='18' ry='12' transform='rotate(22 93 96)' fill='%23E2E8F0'/%3E%3Cpath d='M36 74 L92 74 L86 108 L42 108 Z' fill='%23DC2626'/%3E%3Cpath d='M22 36 C22 14, 106 14, 106 36 C112 58, 104 82, 86 88 L42 88 C24 82, 16 58, 22 36 Z' fill='%23F8FAFC'/%3E%3Cpath d='M24 38 C26 16, 102 16, 104 38 L94 45 L34 45 Z' fill='%23EF4444'/%3E%3Cpath d='M32 48 C48 42, 80 42, 96 48 C100 62, 92 76, 64 78 C36 76, 28 62, 32 48 Z' fill='%230F172A'/%3E%3Ccircle cx='64' cy='27' r='11' fill='%23E2E8F0'/%3E%3Cpolygon points='64,20 73,27 64,34 55,27' fill='%230EA5E9'/%3E%3Ccircle cx='64' cy='86' r='25' fill='%23FACC15'/%3E%3C/g%3E%3Ctext x='64' y='95' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='28' fill='%23111827'%3E7%3C/text%3E%3Ccircle cx='20' cy='68' r='6' fill='%23F43F5E'/%3E%3Ccircle cx='108' cy='68' r='6' fill='%23F43F5E'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg stroke='%23111827' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cellipse cx='35' cy='96' rx='18' ry='12' transform='rotate(-22 35 96)' fill='%23E2E8F0'/%3E%3Cellipse cx='93' cy='96' rx='18' ry='12' transform='rotate(22 93 96)' fill='%23E2E8F0'/%3E%3Cpath d='M36 74 L92 74 L86 108 L42 108 Z' fill='%23DC2626'/%3E%3Cpath d='M22 36 C22 14, 106 14, 106 36 C112 58, 104 82, 86 88 L42 88 C24 82, 16 58, 22 36 Z' fill='%23F8FAFC'/%3E%3Cpath d='M24 38 C26 16, 102 16, 104 38 L94 45 L34 45 Z' fill='%23EF4444'/%3E%3Cpath d='M32 48 C48 42, 80 42, 96 48 C100 62, 92 76, 64 78 C36 76, 28 62, 32 48 Z' fill='%230F172A'/%3E%3Ccircle cx='64' cy='27' r='11' fill='%23E2E8F0'/%3E%3Cpolygon points='64,20 73,27 64,34 55,27' fill='%230EA5E9'/%3E%3Ccircle cx='64' cy='86' r='25' fill='%23FACC15'/%3E%3C/g%3E%3Ctext x='64' y='95' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='28' fill='%23111827'%3E7%3C/text%3E%3Ccircle cx='20' cy='68' r='6' fill='%23F43F5E'/%3E%3Ccircle cx='108' cy='68' r='6' fill='%23F43F5E'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Jua & Noto Sans KR -->
@@ -291,7 +294,7 @@
         
         <!-- Top Header & Mode Switch -->
         <header class="w-full flex flex-col items-center gap-2 min-w-0">
-            <div class="w-full flex flex-wrap justify-between items-center px-0.5 gap-1.5 min-w-0">
+            <div class="w-full flex flex-wrap justify-end items-center px-0.5 gap-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0 ml-auto">
                     <button id="openSettingsBtn" onclick="openSettingsModal()" class="text-[11px] sm:text-sm font-bold bg-gradient-to-b from-[#FFE44D] to-[#F59E0B] hover:brightness-105 text-[#0B3B8C] px-2.5 sm:px-3 py-1 rounded-full border-2 border-[#0B3B8C] flex items-center gap-1 transition shadow whitespace-nowrap">
                         <span>⚙️</span> <span>전략/통계 설정</span>
@@ -393,8 +396,8 @@
     <!-- Final Result Modal (Single Mode Complete) -->
     <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div class="bg-gradient-to-b from-[#1EA7FD] to-[#005CE6] border-4 border-[#FFD700] rounded-3xl p-6 w-full max-w-sm shadow-2xl flex flex-col items-center text-center animate-pop-ball relative">
-            <div class="font-display subtitle-stroke text-xl mb-1">일등은 내 꺼야!!</div>
-            <h2 class="font-display title-stroke text-3xl sm:text-4xl mb-4"> 집에 가자!! </h2>
+            <div class="font-display subtitle-stroke text-xl mb-1">일등은 내 꼬야!!</div>
+            <h2 class="font-display title-stroke text-3xl sm:text-4xl mb-4"> Go To The Home!! </h2>
             
             <div id="modalVisual" class="w-full flex items-center justify-center py-4 px-2 mb-5 bg-white/15 rounded-2xl border-2 border-white/25">
                 <!-- Dynamic 6 balls -->
@@ -505,7 +508,7 @@
                             <span class="text-[10px] text-rose-200/80">예: 1, 5, 12 23</span>
                         </div>
                         <div class="flex gap-1.5">
-                            <input id="quickExcludeInput" type="text" placeholder="제외할 번호 입력 (예: 1, 5, 12 23)" onkeydown="if(event.key==='Enter') applyQuickExclude()" class="flex-1 min-w-0 bg-[#062152] border border-rose-300/45 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-rose-300">
+                            <input id="quickExcludeInput" type="text" placeholder="제외할 번호 입력 (스페이스만 눌러도 자동 ,)" oninput="autoFormatCommaNumbers(this)" onkeydown="if(event.key==='Enter') applyQuickExclude()" class="flex-1 min-w-0 bg-[#062152] border border-rose-300/45 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-rose-300">
                             <button type="button" onclick="applyQuickExclude()" class="px-3 py-1.5 bg-gradient-to-b from-rose-400 to-rose-600 hover:brightness-110 text-white font-bold text-xs rounded-lg border border-rose-200/60 whitespace-nowrap shadow">제외 적용</button>
                         </div>
                         <div id="quickExcludeFeedback" class="text-[11px] font-bold text-amber-300 min-h-[1rem] mt-1"></div>
@@ -543,10 +546,17 @@
                             <span class="text-[10px] text-sky-300/80">형식: 회차,번호1~6 또는 번호1~6</span>
                         </div>
                         <div class="bg-[#0A2C6B]/60 p-2.5 rounded-xl border border-sky-300/25 flex flex-col gap-1.5 min-w-0">
-                            <span class="text-xs font-bold text-sky-200">최근 회차 직접 입력 (6개 숫자)</span>
-                            <div class="flex gap-1.5">
-                                <input id="directDrawInput" type="text" placeholder="예: 3, 11, 19, 25, 33, 42" class="flex-1 min-w-0 bg-[#062152] border border-sky-300/40 rounded-lg px-2 py-1 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-[#FFE44D]">
-                                <button onclick="addDirectDraw()" class="px-2.5 py-1 bg-[#FFE44D] hover:brightness-105 text-[#0B3B8C] font-bold text-xs rounded-lg whitespace-nowrap shrink-0">추가</button>
+                            <span class="text-xs font-bold text-sky-200">최근 회차 직접 입력 (6개 숫자 + 보너스)</span>
+                            <div class="flex items-center gap-1 flex-nowrap w-full min-w-0">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="0" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="1">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="1" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="2">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="2" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="3">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="3" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="4">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="4" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="5">
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="5" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="6">
+                                <span class="text-xs font-black text-[#FFE44D] shrink-0">+</span>
+                                <input type="tel" inputmode="numeric" maxlength="2" data-direct-idx="6" oninput="handleBoxNumberInput(this, 'direct', 6)" onkeydown="handleBoxNumberKeydown(event, 'direct')" class="flex-1 min-w-0 w-full h-8 text-center bg-[#062152] border border-amber-300/65 rounded-md text-xs font-bold text-[#FFE44D] px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="B">
+                                <button type="button" onclick="addDirectDrawFromBoxes()" class="ml-0.5 px-2.5 h-8 bg-[#FFE44D] hover:brightness-105 text-[#0B3B8C] font-bold text-xs rounded-md whitespace-nowrap shrink-0">추가</button>
                             </div>
                         </div>
                     </div>
@@ -565,16 +575,8 @@
                         </div>
                     </div>
 
-                    <!-- Recent Input History List -->
-                    <div class="bg-[#0A2C6B]/50 p-2.5 rounded-xl border border-sky-300/25 max-h-36 overflow-y-auto custom-scroll">
-                        <div class="text-[11px] font-bold text-sky-200 mb-1.5">저장된 당첨번호 목록 (최상단이 직전 회차 · +보너스)</div>
-                        <div id="historyListContainer" class="flex flex-col gap-1 text-xs text-sky-200/80">
-                            등록된 회차가 없습니다.
-                        </div>
-                    </div>
-
                     <!-- Winning Checker (1~5등 대조) -->
-                    <div class="bg-[#0A2C6B]/65 p-2.5 rounded-xl border border-amber-300/35 mt-3 min-w-0">
+                    <div class="bg-[#0A2C6B]/65 p-2.5 rounded-xl border border-amber-300/35 mb-3 min-w-0">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="text-xs font-bold text-[#FFE44D]">🎯 내 번호 당첨 대조기</span>
                             <div class="flex items-center gap-1.5">
@@ -582,8 +584,25 @@
                                 <button type="button" onclick="loadDrawnGamesToChecker()" class="text-[10px] font-bold bg-sky-500/80 hover:bg-sky-500 text-white px-2 py-0.5 rounded-lg">추첨결과 불러오기</button>
                             </div>
                         </div>
-                        <textarea id="checkerInput" rows="2" placeholder="예: A: 4, 14, 16, 23, 31, 45&#10;B: 6, 12, 16, 20, 32, 41" oninput="runWinningCheck()" class="w-full bg-[#062152] border border-sky-300/35 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-[#FFE44D]"></textarea>
+                        <div class="flex items-center gap-1 flex-wrap mb-1.5">
+                            <span class="text-[10px] font-bold text-sky-200 mr-0.5">빠른 대조:</span>
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="0" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="1">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="1" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="2">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="2" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="3">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="3" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="4">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="4" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="5">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="5" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="6">
+                        </div>
+                        <textarea id="checkerInput" rows="2" placeholder="예: A: 4 14 16 23 31 45 (자동 ,)&#10;B: 6 12 16 20 32 41" oninput="autoFormatCheckerInput(this); runWinningCheck();" class="w-full bg-[#062152] border border-sky-300/35 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-[#FFE44D]"></textarea>
                         <div id="checkerResults" class="mt-2 flex flex-col gap-1 text-xs text-sky-200/85">대조할 번호를 입력하거나 추첨결과를 불러오세요.</div>
+                    </div>
+
+                    <!-- Recent Input History List -->
+                    <div class="bg-[#0A2C6B]/50 p-2.5 rounded-xl border border-sky-300/25 max-h-36 overflow-y-auto custom-scroll">
+                        <div class="text-[11px] font-bold text-sky-200 mb-1.5">저장된 당첨번호 목록 (최상단이 직전 회차 · +보너스)</div>
+                        <div id="historyListContainer" class="flex flex-col gap-1 text-xs text-sky-200/80">
+                            등록된 회차가 없습니다.
+                        </div>
                     </div>
                 </section>
             </div>
@@ -1459,6 +1478,7 @@
                 for (let t = 0; t < 4; t++) { playMixTick(); await sleep(75); }
                 const gameNums = pick6UniqueSorted();
                 drawnMultiGames.push(gameNums);
+                // 뽑힌 번호를 쿠지 덱에서 제거하고 남은 카드 배치 갱신
                 const drawnSet = new Set(gameNums);
                 kujiCards = kujiCards.filter(c => !drawnSet.has(c.id));
                 layoutKujiCards();
@@ -1516,8 +1536,110 @@
             createAll45Balls(drawMode === 'single' ? [...drawnSingleNumbers, ...settings.excludedNumbers] : settings.excludedNumbers);
         }
 
-        function setQuickExcludeFeedback(msg) { const el = document.getElementById('quickExcludeFeedback'); if (el) el.textContent = msg; }
-        function setSettingsFeedback(msg) { const el = document.getElementById('settingsFeedback'); if (el) el.textContent = msg; }
+        function setQuickExcludeFeedback(msg) {
+            const el = document.getElementById('quickExcludeFeedback');
+            if (el) el.textContent = msg;
+        }
+
+        function setSettingsFeedback(msg) {
+            const el = document.getElementById('settingsFeedback');
+            if (el) el.textContent = msg;
+        }
+
+        function autoFormatCommaNumbers(inputEl) {
+            if (!inputEl) return;
+            inputEl.value = inputEl.value
+                .replace(/[^0-9,\s]/g, '')
+                .replace(/\s+/g, ', ')
+                .replace(/,+/g, ', ')
+                .replace(/^\s*,\s*/, '');
+        }
+
+        function autoFormatCheckerInput(textareaEl) {
+            if (!textareaEl) return;
+            const formattedLines = textareaEl.value.split(/\r?\n/).map(line => {
+                const match = line.match(/^([A-Ea-e]\s*[:\-]\s*)(.*)$/);
+                if (match) {
+                    const nums = match[2].replace(/[^0-9,\s]/g, '').replace(/\s+/g, ', ').replace(/,+/g, ', ');
+                    return match[1] + nums;
+                }
+                return line.replace(/[^0-9,\s]/g, '').replace(/\s+/g, ', ').replace(/,+/g, ', ');
+            });
+            textareaEl.value = formattedLines.join('\n');
+        }
+
+        function handleBoxNumberInput(el, group, maxIdx) {
+            el.value = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+            const idx = Number(el.dataset[`${group}Idx`]);
+            const num = Number(el.value);
+            // 2자리 입력했거나, 5~9처럼 뒤에 숫자를 붙여도 45 이하가 될 수 없는 한 자리 숫자는 즉시 다음 칸으로 이동
+            const shouldAdvance = el.value.length === 2 || (el.value.length === 1 && num >= 5);
+            if (shouldAdvance) {
+                if (idx < maxIdx) {
+                    const next = document.querySelector(`input[data-${group}-idx="${idx + 1}"]`);
+                    if (next) next.focus();
+                } else if (group === 'chk') {
+                    // 대조기 6번째 칸 완성 시 약간의 딜레이 후 자동 등록 및 아래로 이동
+                    setTimeout(() => applyCheckerBoxesToTextarea(), 50);
+                }
+            }
+        }
+
+        function handleBoxNumberKeydown(event, group) {
+            const el = event.target;
+            const idx = Number(el.dataset[`${group}Idx`]);
+            if (event.key === 'Backspace' && el.value === '' && idx > 0) {
+                const prev = document.querySelector(`input[data-${group}-idx="${idx - 1}"]`);
+                if (prev) prev.focus();
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                if (group === 'direct') addDirectDrawFromBoxes();
+                else if (group === 'chk') applyCheckerBoxesToTextarea();
+            }
+        }
+
+        function addDirectDrawFromBoxes() {
+            const inputs = Array.from(document.querySelectorAll('input[data-direct-idx]'));
+            const mainNums = inputs.slice(0, 6).map(i => Number(i.value)).filter(n => Number.isInteger(n) && n >= 1 && n <= 45);
+            const uniqueMain = [...new Set(mainNums)];
+            if (uniqueMain.length !== 6) {
+                setSettingsFeedback('1~45 사이의 서로 다른 숫자 6개를 입력해 주세요.');
+                return;
+            }
+            let bonus = Number(inputs[6].value);
+            if (!Number.isInteger(bonus) || bonus < 1 || bonus > 45 || uniqueMain.includes(bonus)) {
+                const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter(n => !uniqueMain.includes(n));
+                bonus = pool[Math.floor(Math.random() * pool.length)];
+            }
+            const roundLabel = getNextRoundLabel();
+            drawHistory.unshift({ round: roundLabel, numbers: uniqueMain.sort((a, b) => a - b), bonus });
+            saveHistoryToStorage();
+            inputs.forEach(i => i.value = '');
+            if (inputs[0]) inputs[0].focus();
+            renderLatestWinningBanner();
+            renderStatsAndHistory();
+            renderSummaryBadges();
+            setSettingsFeedback(`${roundLabel} 당첨번호(+보너스 ${bonus})가 추가되었습니다.`);
+        }
+
+        function applyCheckerBoxesToTextarea() {
+            const inputs = Array.from(document.querySelectorAll('input[data-chk-idx]'));
+            const nums = [...new Set(inputs.map(i => Number(i.value)).filter(n => Number.isInteger(n) && n >= 1 && n <= 45))];
+            if (nums.length !== 6) {
+                setSettingsFeedback('대조할 1~45 사이의 서로 다른 숫자 6개를 입력해 주세요.');
+                return;
+            }
+            const ta = document.getElementById('checkerInput');
+            const existing = ta.value.trim().split(/\r?\n/).filter(Boolean);
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const label = labels[existing.length] || `#${existing.length + 1}`;
+            existing.push(`${label}: ${nums.sort((a, b) => a - b).join(', ')}`);
+            ta.value = existing.join('\n');
+            ta.scrollTop = ta.scrollHeight;
+            inputs.forEach(i => i.value = '');
+            if (inputs[0]) inputs[0].focus();
+            runWinningCheck();
+        }
 
         function applyQuickExclude() {
             const input = document.getElementById('quickExcludeInput');
@@ -1620,30 +1742,6 @@
             if (!drawHistory.length) return '1회';
             const match = String(drawHistory[0].round || '').match(/(\d+)/);
             return match ? `${Number(match[1]) + 1}회` : `${drawHistory.length + 1}회`;
-        }
-
-        function addDirectDraw() {
-            const input = document.getElementById('directDrawInput');
-            const raw = input.value.trim();
-            if (!raw) return;
-            const row = parseLineNumbers(raw);
-            if (!row) { setSettingsFeedback('1~45 사이의 서로 다른 숫자 6개를 입력해 주세요.'); return; }
-            const tokens = raw.split(/[\s,;\t]+/).map(t => Number(t.replace(/[^0-9]/g, ''))).filter(n => Number.isInteger(n));
-            let bonus = row.bonus;
-            if (!bonus && tokens.length >= 7 && tokens[tokens.length - 1] >= 1 && tokens[tokens.length - 1] <= 45 && !row.numbers.includes(tokens[tokens.length - 1])) {
-                bonus = tokens[tokens.length - 1];
-            }
-            if (!bonus) {
-                const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter(n => !row.numbers.includes(n));
-                bonus = pool[Math.floor(Math.random() * pool.length)];
-            }
-            row.bonus = bonus;
-            row.round = row.round || getNextRoundLabel();
-            drawHistory.unshift(row);
-            saveHistoryToStorage();
-            input.value = '';
-            renderLatestWinningBanner(); renderStatsAndHistory(); renderSummaryBadges();
-            setSettingsFeedback(`${row.round} 당첨번호(+보너스 ${bonus})가 추가되었습니다.`);
         }
 
         function deleteHistoryItem(idx) { drawHistory.splice(idx, 1); saveHistoryToStorage(); renderLatestWinningBanner(); renderStatsAndHistory(); renderSummaryBadges(); }
