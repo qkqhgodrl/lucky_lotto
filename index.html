@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>행운의 로또 6/45 머신 v2</title>
+    <title>행운의 로또 6/45 머신 v4</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Jua & Noto Sans KR -->
@@ -207,6 +207,7 @@
         /* Custom Scrollbar for Settings Modal */
         .custom-scroll::-webkit-scrollbar {
             width: 6px;
+            height: 6px;
         }
         .custom-scroll::-webkit-scrollbar-track {
             background: rgba(6, 33, 82, 0.4);
@@ -356,9 +357,13 @@
 
             <!-- 5-Game Mode: A~E Result Board -->
             <div id="multiBoardContainer" class="hidden w-full max-w-[440px] bg-gradient-to-b from-[#0055AA]/95 to-[#00265C]/95 border-4 border-[#4DC3FF] rounded-3xl p-3 sm:p-4 shadow-2xl mt-1 z-20">
-                <div class="flex items-center justify-between px-1 mb-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 px-1 mb-2.5">
                     <span class="text-xs sm:text-sm font-bold text-sky-100">🎲 5게임 연속 추첨 결과 (A ~ E)</span>
-                    <span id="multiProgressBadge" class="text-[11px] font-bold bg-[#0B3B8C] text-yellow-300 px-2.5 py-0.5 rounded-full border border-yellow-300/40">0 / 5 게임</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="copyMultiGamesText()" class="text-[10px] sm:text-[11px] font-bold bg-[#0B3B8C] hover:bg-sky-700 text-sky-100 px-2 py-0.5 rounded-full border border-sky-300/40 transition">복사</button>
+                        <button type="button" onclick="exportMultiGamesCsv()" class="text-[10px] sm:text-[11px] font-bold bg-emerald-600/90 hover:bg-emerald-500 text-white px-2 py-0.5 rounded-full border border-emerald-200/50 transition">CSV</button>
+                        <span id="multiProgressBadge" class="text-[11px] font-bold bg-[#0B3B8C] text-yellow-300 px-2.5 py-0.5 rounded-full border border-yellow-300/40">0 / 5 게임</span>
+                    </div>
                 </div>
                 <div id="multiGamesList" class="flex flex-col gap-2">
                     <!-- A ~ E rows injected by JS -->
@@ -949,7 +954,6 @@
 
             const { cx, cy, r } = dome;
 
-            // Ground shadow
             ctx.save();
             ctx.beginPath();
             ctx.ellipse(cx, cy + r * 1.26, r * 1.05, r * 0.22, 0, 0, Math.PI * 2);
@@ -960,7 +964,6 @@
             ctx.fill();
             ctx.restore();
 
-            // Base pedestal
             ctx.save();
             ctx.beginPath();
             ctx.ellipse(cx, cy + r * 1.13, r * 0.96, r * 0.25, 0, 0, Math.PI * 2);
@@ -989,7 +992,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Top crown
             ctx.save();
             ctx.beginPath();
             ctx.roundRect(cx - r * 0.26, cy - r * 1.17, r * 0.52, r * 0.24, 12);
@@ -1022,7 +1024,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Chamber backdrop
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, r - 2, 0, Math.PI * 2);
@@ -1038,7 +1039,6 @@
             ctx.fill();
             ctx.restore();
 
-            // Balls
             const sortedBalls = [...balls].sort((a, b) => a.z - b.z);
             ctx.save();
             ctx.beginPath();
@@ -1112,7 +1112,6 @@
             ctx.fill();
             ctx.restore();
 
-            // Glass reflections
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, r * 0.87, Math.PI * 1.08, Math.PI * 1.44);
@@ -1136,7 +1135,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Outer bezel
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
@@ -1170,7 +1168,6 @@
             drawStarBadge(cx + r + 2, cy + 2, Math.max(15, r * 0.135));
             ctx.restore();
 
-            // Bottom chute
             ctx.save();
             const chuteW = r * 0.44;
             const chuteH = r * 0.24;
@@ -1548,7 +1545,7 @@
                 openSettingsModal('fixedExcludedSection');
                 return;
             }
-            if (settings.fixedNumbers.length > 6) {
+            if (settings.fixedNumbers.length > 5) {
                 document.getElementById('statusToast').textContent = '고정수는 최대 5개까지만 사용할 수 있습니다.';
                 openSettingsModal('fixedExcludedSection');
                 return;
@@ -1628,6 +1625,55 @@
             setButtonsDisabled(false);
             actionText.textContent = '다시 추첨';
             isDrawing = false;
+        }
+
+        function copyMultiGamesText() {
+            const toast = document.getElementById('statusToast');
+            if (!drawnMultiGames || drawnMultiGames.length === 0) {
+                if (toast) toast.textContent = '복사할 5게임 추첨 결과가 없습니다.';
+                return;
+            }
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const text = drawnMultiGames.map((nums, idx) => `${labels[idx]}: ${nums.join(', ')}`).join('\n');
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (toast) toast.textContent = '5게임 번호가 클립보드에 복사되었습니다.';
+            } catch (e) {
+                if (toast) toast.textContent = text;
+            }
+        }
+
+        function exportMultiGamesCsv() {
+            const toast = document.getElementById('statusToast');
+            if (!drawnMultiGames || drawnMultiGames.length === 0) {
+                if (toast) toast.textContent = '내보낼 5게임 추첨 결과가 없습니다.';
+                return;
+            }
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const rows = ['게임,번호1,번호2,번호3,번호4,번호5,번호6,합계,홀짝'];
+            drawnMultiGames.forEach((nums, idx) => {
+                const sum = nums.reduce((a, b) => a + b, 0);
+                const odd = nums.filter(n => n % 2 === 1).length;
+                rows.push([labels[idx], ...nums, sum, `${odd}:${6 - odd}`].join(','));
+            });
+            const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'lotto_5games.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            if (toast) toast.textContent = '5게임 CSV 파일을 다운로드했습니다.';
         }
 
         async function runMultiDraw() {
@@ -2111,13 +2157,13 @@
             coldEl.innerHTML = coldTop.map(n => createMiniBadgeBall(n)).join('');
 
             listEl.innerHTML = drawHistory.map((entry, idx) => `
-                <div class="flex items-center justify-between gap-2 bg-[#062152]/70 px-2.5 py-1 rounded-lg border border-sky-300/15">
-                    <span class="text-[11px] font-bold text-[#FFE44D] shrink-0 w-16 truncate">${entry.round || `#${drawHistory.length - idx}`}</span>
-                    <div class="flex items-center gap-1 flex-wrap">
-                        ${entry.numbers.map(n => createMiniBadgeBall(n)).join('')}
-                        ${entry.bonus ? `<span class="text-[10px] font-bold text-sky-300 mx-0.5">+</span>${createMiniBadgeBall(entry.bonus)}` : ''}
+                <div class="flex items-center justify-between gap-1.5 bg-[#062152]/70 px-2 py-1 rounded-lg border border-sky-300/15 min-w-0">
+                    <span class="text-[10px] font-bold text-[#FFE44D] shrink-0 w-12 sm:w-14 truncate">${entry.round || `#${drawHistory.length - idx}`}</span>
+                    <div class="flex items-center gap-0.5 sm:gap-1 flex-nowrap overflow-x-auto custom-scroll min-w-0 py-0.5">
+                        ${entry.numbers.map(n => `<span class="shrink-0 scale-90 origin-center">${createMiniBadgeBall(n)}</span>`).join('')}
+                        ${entry.bonus ? `<span class="text-[9px] font-bold text-sky-300 mx-0.5 shrink-0">+</span><span class="shrink-0 scale-90 origin-center">${createMiniBadgeBall(entry.bonus)}</span>` : ''}
                     </div>
-                    <button onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-100 text-xs font-bold px-1" title="삭제">✕</button>
+                    <button onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-100 text-xs font-bold px-1 shrink-0" title="삭제">✕</button>
                 </div>
             `).join('');
         }
