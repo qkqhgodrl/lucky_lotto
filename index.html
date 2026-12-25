@@ -607,7 +607,7 @@
                             <input id="quickExcludeInput" type="text" placeholder="제외할 번호 입력 (스페이스만 눌러도 자동 ,)" oninput="autoFormatCommaNumbers(this)" onkeydown="if(event.key==='Enter') applyQuickExclude()" class="flex-1 min-w-0 bg-[#062152] border border-rose-300/45 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-rose-300">
                             <button type="button" onclick="applyQuickExclude()" class="px-3 py-1.5 bg-gradient-to-b from-rose-400 to-rose-600 hover:brightness-110 text-white font-bold text-xs rounded-lg border border-rose-200/60 whitespace-nowrap shadow">제외 적용</button>
                         </div>
-                        <div id="quickExcludeFeedback" class="text-[11px] font-bold text-amber-300 min-h-[1rem] mt-1"></div>
+                        <div id="quickExcludeFeedback" class="text-[11px] text-rose-200 mt-1 min-h-[1rem]"></div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-200/85 mb-2.5">
@@ -672,25 +672,25 @@
                     </div>
 
                     <!-- Winning Checker (1~5등 대조) -->
-                    <div class="bg-[#0A2C6B]/65 p-2.5 rounded-xl border border-amber-300/35 mb-3 min-w-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-xs font-bold text-[#FFE44D]">🎯 내 번호 당첨 대조기</span>
-                            <div class="flex items-center gap-1.5">
-                                <select id="checkerRoundSelect" onchange="runWinningCheck()" class="bg-[#062152] border border-sky-300/40 rounded-lg px-2 py-0.5 text-[11px] text-white"></select>
-                                <button type="button" onclick="loadDrawnGamesToChecker()" class="text-[10px] font-bold bg-sky-500/80 hover:bg-sky-500 text-white px-2 py-0.5 rounded-lg">추첨결과 불러오기</button>
+                    <div class="bg-[#0A2C6B]/65 p-3 rounded-xl border border-amber-300/35 mb-3 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs sm:text-sm font-bold text-[#FFE44D]">🎯 내 번호 당첨 대조기</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <select id="checkerRoundSelect" onchange="runWinningCheck()" class="bg-[#062152] border border-sky-300/40 rounded-lg px-2 py-1 text-xs text-white"></select>
+                                <button type="button" onclick="loadDrawnGamesToChecker()" class="text-[11px] font-bold bg-sky-500/85 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg">추첨결과 불러오기</button>
+                                <button type="button" onclick="clearCheckerInput()" class="text-[11px] font-bold bg-rose-500/85 hover:bg-rose-500 text-white px-2.5 py-1 rounded-lg">대조기 초기화</button>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1 flex-wrap mb-1.5">
-                            <span class="text-[10px] font-bold text-sky-200 mr-0.5">빠른 대조:</span>
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="0" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="1">
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="1" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="2">
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="2" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="3">
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="3" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="4">
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="4" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="5">
-                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="5" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="w-8 h-7 text-center bg-[#062152] border border-sky-300/45 rounded-md text-xs font-bold text-white focus:outline-none focus:border-[#FFE44D]" placeholder="6">
+                        <div class="mt-2 flex items-center gap-1.5 flex-nowrap w-full min-w-0">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="0" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="1">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="1" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="2">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="2" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="3">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="3" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="4">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="4" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="5">
+                            <input type="tel" inputmode="numeric" maxlength="2" data-chk-idx="5" oninput="handleBoxNumberInput(this, 'chk', 5)" onkeydown="handleBoxNumberKeydown(event, 'chk')" class="flex-1 min-w-0 w-full h-9 text-center bg-[#062152] border border-sky-300/45 rounded-lg text-sm font-bold text-white px-0 focus:outline-none focus:border-[#FFE44D]" placeholder="6">
+                            <button type="button" onclick="applyCheckerBoxesToTextarea()" class="px-3 h-9 bg-[#FFE44D] hover:brightness-105 text-[#0B3B8C] font-bold text-xs rounded-lg whitespace-nowrap shrink-0">추가</button>
                         </div>
-                        <textarea id="checkerInput" rows="2" placeholder="예: A: 4 14 16 23 31 45 (자동 ,)&#10;B: 6 12 16 20 32 41" oninput="autoFormatCheckerInput(this); runWinningCheck();" class="w-full bg-[#062152] border border-sky-300/35 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-sky-300/50 focus:outline-none focus:border-[#FFE44D]"></textarea>
-                        <div id="checkerResults" class="mt-2 flex flex-col gap-1 text-xs text-sky-200/85">대조할 번호를 입력하거나 추첨결과를 불러오세요.</div>
+                        <div id="checkerResults" class="mt-2.5 flex flex-col gap-1.5"></div>
                     </div>
 
                     <!-- Recent Input History List -->
@@ -790,7 +790,7 @@
         let drawnSingleNumbers = [];
         let drawnMultiGames = [];
         let drawHistory = [];
-
+        let checkerEntries = [];
         const DEFAULT_WINNING_HISTORY = [
             { round: '1255회', numbers: [4, 14, 16, 23, 31, 45], bonus: 27 },
             { round: '1254회', numbers: [24, 33, 36, 39, 41, 43], bonus: 23 },
@@ -896,7 +896,7 @@
         const ctx = canvas.getContext('2d');
         const dome = { cx: 220, cy: 195, r: 165, width: 440, height: 400 };
         let kujiCards = [];
-        let chuteBall = null; // { id, label, color, dark, light, progress, alpha }
+        let chuteBall = null;
 
         function getKujiBoxRect() {
             const boxW = Math.min(dome.width * 0.93, dome.r * 2.55);
@@ -1017,7 +1017,6 @@
             const { cx, cy } = dome;
             const { boxX, boxY, boxW, boxH } = getKujiBoxRect();
 
-            // Tropical arcade frame matched to the sky-blue & gold UI
             ctx.save();
             const bezelPad = Math.max(7, Math.min(11, boxW * 0.025));
             const frameX = boxX - bezelPad;
@@ -1026,12 +1025,10 @@
             const frameH = boxH + bezelPad * 2;
             const frameRadius = Math.max(18, Math.min(26, boxW * 0.06));
 
-            // Soft ocean-blue drop shadow
             ctx.shadowColor = 'rgba(6, 33, 82, 0.42)';
             ctx.shadowBlur = 16;
             ctx.shadowOffsetY = 7;
 
-            // Glossy royal-blue arcade bezel
             drawRoundedRectPath(frameX, frameY, frameW, frameH, frameRadius);
             const bezelGrad = ctx.createLinearGradient(frameX, frameY, frameX, frameY + frameH);
             bezelGrad.addColorStop(0, '#38BDF8');
@@ -1046,7 +1043,6 @@
             ctx.strokeStyle = '#FFE44D';
             ctx.stroke();
 
-            // Screen inner area
             const screenRadius = Math.max(13, frameRadius - 5);
             drawRoundedRectPath(boxX, boxY, boxW, boxH, screenRadius);
             const boxGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
@@ -1055,7 +1051,6 @@
             ctx.fillStyle = boxGrad;
             ctx.fill();
 
-            // Header bar & clipped 45-card deck inside arcade screen
             ctx.save();
             drawRoundedRectPath(boxX, boxY, boxW, boxH, screenRadius);
             ctx.clip();
@@ -1067,11 +1062,9 @@
             ctx.fillStyle = headerGrad;
             ctx.fillRect(boxX, boxY, boxW, boxH * 0.13);
 
-            // Subtle gold divider under header
             ctx.fillStyle = 'rgba(255, 228, 77, 0.55)';
             ctx.fillRect(boxX, boxY + boxH * 0.13 - 1, boxW, 1.5);
 
-            // Small decorative arcade LED dots on the header
             const dotY = boxY + boxH * 0.068;
             ctx.fillStyle = '#FFE44D';
             ctx.beginPath();
@@ -1109,7 +1102,6 @@
                 ctx.strokeStyle = isFocused && !isExcluded ? '#FFE44D' : 'rgba(255,255,255,0.65)';
                 ctx.stroke();
 
-                // Perforated ticket tear line
                 ctx.setLineDash([2, 2]);
                 ctx.beginPath();
                 ctx.moveTo(rx + 2, ry + rh * 0.24);
@@ -1118,7 +1110,6 @@
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                // Card number (sized cleanly inside card height so nothing clips)
                 const fontPx = Math.max(8, Math.min(Math.floor(rw * 0.62), Math.floor(rh * 0.46)));
                 ctx.fillStyle = '#FFFFFF';
                 ctx.font = `900 ${fontPx}px 'Noto Sans KR', sans-serif`;
@@ -1128,7 +1119,6 @@
                 ctx.restore();
             });
 
-            // Subtle glass reflection diagonal sheen across the screen
             const sheenGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW * 0.55, boxY + boxH * 0.55);
             sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
             sheenGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
@@ -1137,14 +1127,12 @@
             ctx.fillRect(boxX, boxY, boxW, boxH);
             ctx.restore();
 
-            // Crisp inner gold-tinted screen rim
             drawRoundedRectPath(boxX, boxY, boxW, boxH, screenRadius);
             ctx.lineWidth = 1.5;
             ctx.strokeStyle = 'rgba(255, 228, 77, 0.45)';
             ctx.stroke();
             ctx.restore();
 
-            // Center rise & fade-out Kuji card when drawn
             if (chuteBall) {
                 const p = Math.min(1, chuteBall.progress);
                 const cardW = Math.min(boxW * 0.27, 124) * (0.86 + p * 0.26);
@@ -1570,7 +1558,6 @@
                 for (let t = 0; t < 4; t++) { playMixTick(); await sleep(75); }
                 const gameNums = pick6UniqueSorted();
                 drawnMultiGames.push(gameNums);
-                // 뽑힌 번호를 쿠지 덱에서 제거하고 남은 카드 배치 갱신
                 const drawnSet = new Set(gameNums);
                 kujiCards = kujiCards.filter(c => !drawnSet.has(c.id));
                 layoutKujiCards();
@@ -1663,31 +1650,16 @@
                 .replace(/^\s*,\s*/, '');
         }
 
-        function autoFormatCheckerInput(textareaEl) {
-            if (!textareaEl) return;
-            const formattedLines = textareaEl.value.split(/\r?\n/).map(line => {
-                const match = line.match(/^([A-Ea-e]\s*[:\-]\s*)(.*)$/);
-                if (match) {
-                    const nums = match[2].replace(/[^0-9,\s]/g, '').replace(/\s+/g, ', ').replace(/,+/g, ', ');
-                    return match[1] + nums;
-                }
-                return line.replace(/[^0-9,\s]/g, '').replace(/\s+/g, ', ').replace(/,+/g, ', ');
-            });
-            textareaEl.value = formattedLines.join('\n');
-        }
-
         function handleBoxNumberInput(el, group, maxIdx) {
             el.value = el.value.replace(/[^0-9]/g, '').slice(0, 2);
             const idx = Number(el.dataset[`${group}Idx`]);
             const num = Number(el.value);
-            // 2자리 입력했거나, 5~9처럼 뒤에 숫자를 붙여도 45 이하가 될 수 없는 한 자리 숫자는 즉시 다음 칸으로 이동
             const shouldAdvance = el.value.length === 2 || (el.value.length === 1 && num >= 5);
             if (shouldAdvance) {
                 if (idx < maxIdx) {
                     const next = document.querySelector(`input[data-${group}-idx="${idx + 1}"]`);
                     if (next) next.focus();
                 } else if (group === 'chk') {
-                    // 대조기 6번째 칸 완성 시 약간의 딜레이 후 자동 등록 및 아래로 이동
                     setTimeout(() => applyCheckerBoxesToTextarea(), 50);
                 }
             }
@@ -1737,15 +1709,12 @@
                 setSettingsFeedback('대조할 1~45 사이의 서로 다른 숫자 6개를 입력해 주세요.');
                 return;
             }
-            const ta = document.getElementById('checkerInput');
-            const existing = ta.value.trim().split(/\r?\n/).filter(Boolean);
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            const label = labels[existing.length] || `#${existing.length + 1}`;
-            existing.push(`${label}: ${nums.sort((a, b) => a - b).join(', ')}`);
-            ta.value = existing.join('\n');
-            ta.scrollTop = ta.scrollHeight;
+            const label = labels[checkerEntries.length] || `#${checkerEntries.length + 1}`;
+            checkerEntries.push({ label, numbers: nums.sort((a, b) => a - b) });
             inputs.forEach(i => i.value = '');
             if (inputs[0]) inputs[0].focus();
+            setSettingsFeedback('');
             runWinningCheck();
         }
 
@@ -1902,42 +1871,79 @@
         }
 
         function loadDrawnGamesToChecker() {
-            const ta = document.getElementById('checkerInput');
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            const lines = [];
+            const entries = [];
             if (drawMode === 'multi' && drawnMultiGames.length > 0) {
-                drawnMultiGames.forEach((nums, i) => { if (nums && nums.length === 6) lines.push(`${labels[i]}: ${nums.join(', ')}`); });
+                drawnMultiGames.forEach((nums, i) => {
+                    if (nums && nums.length === 6) entries.push({ label: labels[i], numbers: [...nums].sort((a, b) => a - b) });
+                });
             } else if (drawnSingleNumbers.length === 6) {
-                lines.push(`A: ${[...drawnSingleNumbers].sort((a, b) => a - b).join(', ')}`);
+                entries.push({ label: 'A', numbers: [...drawnSingleNumbers].sort((a, b) => a - b) });
             }
-            if (!lines.length) { setSettingsFeedback('불러올 추첨 결과가 없습니다.'); return; }
-            ta.value = lines.join('\n');
+            if (!entries.length) { setSettingsFeedback('불러올 추첨 결과가 없습니다.'); return; }
+            checkerEntries = entries;
+            setSettingsFeedback('');
+            runWinningCheck();
+        }
+
+        function clearCheckerInput() {
+            checkerEntries = [];
+            document.querySelectorAll('input[data-chk-idx]').forEach(el => { el.value = ''; });
+            runWinningCheck();
+            setSettingsFeedback('대조기 번호가 초기화되었습니다.');
+        }
+
+        function deleteCheckerLine(lineIdx) {
+            if (lineIdx < 0 || lineIdx >= checkerEntries.length) return;
+            checkerEntries.splice(lineIdx, 1);
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            checkerEntries = checkerEntries.map((entry, idx) => ({
+                label: labels[idx] || `#${idx + 1}`,
+                numbers: entry.numbers
+            }));
             runWinningCheck();
         }
 
         function runWinningCheck() {
+            const resultsEl = document.getElementById('checkerResults');
             const sel = document.getElementById('checkerRoundSelect');
-            const ta = document.getElementById('checkerInput');
-            const out = document.getElementById('checkerResults');
-            if (!sel || !ta || !out) return;
-            const target = drawHistory[Number(sel.value)];
-            if (!target) { out.textContent = '비교할 회차 데이터가 없습니다.'; return; }
-            const winSet = new Set(target.numbers);
-            const rawLines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-            if (!rawLines.length) { out.textContent = '대조할 번호를 입력하거나 추첨결과를 불러오세요.'; return; }
-            const labels = ['A', 'B', 'C', 'D', 'E'];
-            out.innerHTML = rawLines.map((line, i) => {
-                const labelMatch = line.match(/^([A-Ea-e])\s*[:\-]/);
-                const gameLabel = labelMatch ? labelMatch[1].toUpperCase() : (labels[i] || `#${i + 1}`);
-                const nums = [...new Set(line.replace(/^[A-Ea-e]\s*[:\-]/, '').split(/[^0-9]+/).map(Number).filter(n => n >= 1 && n <= 45))].slice(0, 6);
-                if (nums.length < 6) return `<div class="text-rose-300 text-[11px]">${gameLabel}: 6개 번호 형식 확인 필요</div>`;
-                const matched = nums.filter(n => winSet.has(n));
-                const bonusHit = target.bonus && nums.includes(target.bonus);
-                const info = getRankLabel(matched.length, bonusHit);
-                return `<div class="flex items-center justify-between gap-2 bg-[#062152]/75 px-2.5 py-1.5 rounded-lg border border-sky-300/20">
-                    <div class="flex items-center gap-2 min-w-0"><span class="font-black text-[#FFE44D]">${gameLabel}</span><span class="text-[11px] truncate">${nums.join(', ')}</span></div>
-                    <div class="flex items-center gap-1.5 shrink-0"><span class="text-[10px] text-sky-200/85">${matched.length}개${bonusHit ? ' +보너스' : ''}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${info.cls}">${info.rank}</span></div>
-                </div>`;
+            if (!resultsEl) return;
+
+            if (!checkerEntries.length) {
+                resultsEl.innerHTML = '<div class="text-[11px] text-sky-300/75 bg-[#062152]/55 rounded-lg px-2.5 py-2">6칸에 번호를 추가하거나 [추첨결과 불러오기]를 눌러 바로 대조해 보세요.</div>';
+                return;
+            }
+
+            const roundIdx = sel ? Number(sel.value) : 0;
+            const targetRound = drawHistory[roundIdx] || drawHistory[0];
+            if (!targetRound || !Array.isArray(targetRound.numbers)) {
+                resultsEl.innerHTML = '<div class="text-[11px] text-amber-200 bg-[#062152]/55 rounded-lg px-2.5 py-2">비교할 당첨회차 데이터가 없습니다.</div>';
+                return;
+            }
+
+            const winSet = new Set(targetRound.numbers);
+            const bonusNum = targetRound.bonus;
+
+            resultsEl.innerHTML = checkerEntries.map((entry, idx) => {
+                const matched = entry.numbers.filter(n => winSet.has(n));
+                const bonusMatch = bonusNum !== undefined && entry.numbers.includes(bonusNum);
+                const rankInfo = getRankLabel(matched.length, bonusMatch);
+                const matchText = matched.length > 0 ? matched.join(', ') : '없음';
+                const bonusBadge = bonusMatch ? '<span class="text-[10px] font-bold text-amber-300 ml-1">+보너스</span>' : '';
+
+                return `
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-[#062152]/85 border border-sky-300/25 rounded-xl px-2.5 py-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-[#FFE44D] text-[#0B3B8C] font-display text-xs flex items-center justify-center shrink-0">${entry.label}</span>
+                            <div class="flex items-center gap-1 flex-wrap">${entry.numbers.map(createMiniBadgeBall).join('')}</div>
+                        </div>
+                        <div class="flex items-center gap-2 ml-auto shrink-0">
+                            <span class="text-[11px] text-sky-200 whitespace-nowrap">${matched.length}개 일치 (${matchText})${bonusBadge}</span>
+                            <span class="text-[11px] font-black px-2 py-0.5 rounded-full border ${rankInfo.cls}">${rankInfo.rank}</span>
+                            <button type="button" onclick="deleteCheckerLine(${idx})" class="text-rose-300 hover:text-rose-100 text-xs font-bold px-1" aria-label="개별 삭제">✕</button>
+                        </div>
+                    </div>
+                `;
             }).join('');
         }
 
